@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RehberAğı — 10 Tasarım Stüdyosu (Refero + Özgün Konseptler)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F5F5F5;
+      --foreground: #0A0A0A;
+      --card: #FFFFFF;
+      --border: #E5E5E5;
+      --muted-foreground: #737373;
+      --primary: #0A0A0A;
+      --primary-foreground: #FAFAFA;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0A0A0A;
+        --foreground: #FAFAFA;
+        --card: #141414;
+        --border: #262626;
+        --muted-foreground: #A3A3A3;
+        --primary: #FAFAFA;
+        --primary-foreground: #0A0A0A;
+      }
+    }
+    * { box-sizing: border-box; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .font-serif-ed { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+    .font-sans-ui { font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-feature-settings: "ss01" 1, "cv11" 1; }
+    .font-mono-tech { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] font-sans-ui antialiased m-0 p-0">
+  <!-- Sticky Top Filter & Switcher Studio Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <!-- Row 1: Title + Top Filters (Source, Tone, Screen, Viewport) -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-0.5 rounded-md border border-[var(--border)] text-xs font-mono-tech font-semibold text-[var(--muted-foreground)] shrink-0">10 TASARIM</span>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[var(--foreground)] truncate">RehberAğı Tasarım Karşılaştırma Stüdyosu</h1>
+        </div>
+
+        <!-- Compact Top Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Source Filter -->
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]" role="group" aria-label="Kaynak filtresi">
+            <button data-filter-group="all" class="grp-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Tümü (10)</button>
+            <button data-filter-group="refero" class="grp-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Refero (5)</button>
+            <button data-filter-group="ozgun" class="grp-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Özgün (5)</button>
+          </div>
+
+          <!-- Tone Filter -->
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]" role="group" aria-label="Tema filtresi">
+            <button data-filter-tone="all" class="tone-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Hepsi</button>
+            <button data-filter-tone="light" class="tone-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Açık (7)</button>
+            <button data-filter-tone="dark" class="tone-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Koyu (3)</button>
+          </div>
+
+          <!-- Screen Selector -->
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]" role="tablist" aria-label="Ekran seçimi">
+            <button data-screen="vitrin" class="scr-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Vitrin</button>
+            <button data-screen="app" class="scr-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Uygulama</button>
+            <button data-screen="auth" class="scr-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Oturum Aç</button>
+            <button data-screen="admin" class="scr-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Admin</button>
+          </div>
+
+          <!-- Viewport Selector -->
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]" role="group" aria-label="Cihaz boyutu">
+            <button data-vp="desktop" class="vp-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">Masaüstü</button>
+            <button data-vp="mobile" class="vp-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition">390px</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Search + Filtered Design Strip -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="relative shrink-0 sm:w-52">
+          <input id="design-search" type="search" placeholder="Tasarım veya stil ara…" class="w-full h-9 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <nav id="concept-strip" class="flex-1 flex items-center gap-1.5 overflow-x-auto pb-1 thin-scroll" role="tablist" aria-label="Filtrelenmiş tasarımlar"></nav>
+        <div class="hidden lg:flex items-center gap-1 shrink-0">
+          <button id="prev-btn" title="Önceki tasarım (Sol ok)" class="h-9 w-9 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--foreground)]/40 cursor-pointer">←</button>
+          <button id="next-btn" title="Sonraki tasarım (Sağ ok)" class="h-9 w-9 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--foreground)]/40 cursor-pointer">→</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Active Design DNA Summary Bar -->
+    <section id="dna-bar" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"></section>
+
+    <!-- Live Interactive Preview Stage -->
+    <section class="flex justify-center">
+      <div id="stage-frame" class="w-full transition-all duration-200 rounded-2xl overflow-hidden border border-[var(--border)] shadow-sm"></div>
+    </section>
+
+    <!-- Filtered Comparison Table -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Tüm Tasarımlar Karşılaştırma Tablosu</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Satıra tıkla anında önizle · Favori yıldızla karşılaştır · Beğendiğin kodu bana yaz, koda kilitleyelim</p>
+        </div>
+        <span id="filter-count" class="text-xs font-mono-tech text-[var(--muted-foreground)]"></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-semibold">Kod &amp; Ad</th>
+              <th class="py-2 px-3 font-semibold">Grup</th>
+              <th class="py-2 px-3 font-semibold">Tema</th>
+              <th class="py-2 px-3 font-semibold">Palet</th>
+              <th class="py-2 px-3 font-semibold">Karakter &amp; En Güçlü Yanı</th>
+              <th class="py-2 pl-3 font-semibold text-right">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const JOBS = [
+      { id: 'kapadokya', code: 'ASR-24', title: 'Kapadokya & Ihlara Kültür Turu', route: 'Nevşehir → Göreme → Ihlara', region: 'İÇ ANADOLU', dates: '22–24 Ara', qty: '3 gün', unitFee: '₺7.600/gün', total: '₺22.800', floorNote: '+%13 taban üstü', lang: 'İngilizce', agency: 'Anatolia Heritage Travel', tursab: 'A Grubu · Doğrulanmış', rating: '4,9 (38)', status: 'partial', statusText: '2/3 gün müsait · 24 Ara teyit gerekli', urgent: false, meeting: '07:45 · Nevşehir Kapadokya Havalimanı', includes: 'Konaklama + öğle yemeği acente karşılıyor', days: [{ d: '22 Ara', s: 'Müsait', k: 'ok' }, { d: '23 Ara', s: 'Müsait', k: 'ok' }, { d: '24 Ara', s: 'Beyan yok', k: 'warn' }] },
+      { id: 'efes', code: 'ADB-11', title: 'Efes Antik Kenti & Şirince Tam Gün', route: 'İzmir → Selçuk → Şirince', region: 'EGE', dates: '23 Ara', qty: '1 gün', unitFee: '₺6.800/gün', total: '₺6.800', floorNote: '+%22 taban üstü', lang: 'İngilizce', agency: 'Kıyı Turizm A.Ş.', tursab: 'A Grubu · Doğrulanmış', rating: '4,8 (64)', status: 'ok', statusText: 'Tam uyumlu · Yetki ve takvim açık', urgent: true, meeting: '08:30 · Alsancak Limanı Yolcu Salonu', includes: 'Ulaşım + müze girişi acente organizasyonu', days: [{ d: '23 Ara', s: 'Müsait', k: 'ok' }] },
+      { id: 'transfer', code: 'IST-08', title: 'İstanbul Havalimanı VIP Transfer', route: 'IST → Sultanahmet (2 Sefer)', region: 'MARMARA', dates: '25 Ara', qty: '2 sefer', unitFee: '₺3.400/sefer', total: '₺6.800', floorNote: '+%22 taban üstü', lang: 'İngilizce', agency: 'Boğaz Kültür Seyahat', tursab: 'A Grubu · Doğrulanmış', rating: '4,7 (21)', status: 'ok', statusText: 'Tam uyumlu · 2 sefer net tarife', urgent: false, meeting: '10:15 · IST Dış Hatlar 9. Kapı', includes: 'Araç içi karşılama tabelası hazır', days: [{ d: '25 Ara', s: 'Müsait', k: 'ok' }] },
+      { id: 'karadeniz', code: 'TZX-03', title: 'Doğu Karadeniz Yayla & Manastır', route: 'Trabzon → Sümela → Ayder', region: 'KARADENİZ', dates: '27–29 Ara', qty: '3 gün', unitFee: '₺7.200/gün', total: '₺21.600', floorNote: '+%7 taban üstü', lang: 'Almanca', agency: 'Kuzey Rota Turizm', tursab: 'A Grubu · Belge Teyitli', rating: '4,6 (15)', status: 'blocked', statusText: 'Almanca yetkisi gerekli · Bölge dışı', urgent: false, meeting: '09:00 · Trabzon Havalimanı', includes: 'Yarım pansiyon konaklama dahil', days: [{ d: '27 Ara', s: 'Müsait', k: 'ok' }, { d: '28 Ara', s: 'Opsiyon', k: 'warn' }, { d: '29 Ara', s: 'Müsait', k: 'ok' }] }
+    ];
+
+    const CONCEPTS = [
+      // === REFERO POPULAR (5) ===
+      {
+        id: 'refero-ui', code: 'R1', group: 'refero', groupLabel: 'Refero Popüler', tone: 'light', layout: 'bento',
+        name: 'Refero Ui (shadcn/ui)', tag: 'Clinical Blueprint on Frosted Paper',
+        desc: 'Saf monokrom buzlu kâğıt (#F5F5F5/#FFFFFF), siyah hap CTA (#0A0A0A), 24px Bento kartlar ve yalnızca hatalara ayrılmış #E7000B vurgu.',
+        bestFor: 'Sıfır gürültü, kod-kalitesinde modern ürün algısı ve yüksek okunabilirlik.',
+        swatches: ['#F5F5F5', '#FFFFFF', '#0A0A0A', '#737373', '#E7000B'],
+        t: {
+          bg: '#F5F5F5', surface: '#FFFFFF', surfaceAlt: '#FAFAFA', ink: '#0A0A0A', muted: '#737373',
+          rule: '#E5E5E5', ruleStrong: '#D4D4D4', accent: '#0A0A0A', accentText: '#FAFAFA', accentSoft: '#F0F0F0',
+          ok: '#171717', okBg: '#EDEDED', warn: '#404040', warnBg: '#F5F5F5', danger: '#E7000B', dangerBg: '#FEF2F2',
+          route: '#525252', mapLand: '#EFEFEF', mapAuth: '#D4D4D4',
+          radius: '24px', btnRadius: '9999px', cardShadow: '0 0 0 1px rgba(10,10,10,0.05), 0 1px 3px rgba(0,0,0,0.08)',
+          headingClass: 'font-sans-ui font-semibold tracking-[-0.04em]', isDark: false,
+          sideBg: '#FAFAFA', sideInk: '#0A0A0A', sideMuted: '#737373', chartBars: ['#171717', '#404040', '#737373', '#A3A3A3', '#D4D4D4', '#E5E5E5']
+        }
+      },
+      {
+        id: 'refero-mercury', code: 'R2', group: 'refero', groupLabel: 'Refero Popüler', tone: 'light', layout: 'fintech',
+        name: 'Refero Mercury', tag: 'Alpine Banking at Blue Hour',
+        desc: 'Soğuk alp beyazı bankacılık yüzeyi, gece mavisi kontrast şeritler, zarif indigo etkileşim (#4B63D0) ve kurumsal finans ağırlığı.',
+        bestFor: 'TÜRSAB acente finans/hakediş güveni ve kurumsal B2B prestiji.',
+        swatches: ['#F6F8FB', '#FFFFFF', '#141B2D', '#4B63D0', '#166534'],
+        t: {
+          bg: '#F6F8FB', surface: '#FFFFFF', surfaceAlt: '#EEF2F8', ink: '#141B2D', muted: '#5B6780',
+          rule: '#E2E7F0', ruleStrong: '#CBD4E3', accent: '#4B63D0', accentText: '#FFFFFF', accentSoft: '#ECEFFE',
+          ok: '#166534', okBg: '#DCFCE7', warn: '#9A5B08', warnBg: '#FEF3C7', danger: '#C81E1E', dangerBg: '#FEE2E2',
+          route: '#4B63D0', mapLand: '#E6ECF5', mapAuth: '#D3DCFA',
+          radius: '16px', btnRadius: '10px', cardShadow: '0 1px 2px rgba(20,27,45,0.05)',
+          headingClass: 'font-sans-ui font-semibold tracking-[-0.03em]', isDark: false,
+          sideBg: '#141B2D', sideInk: '#F6F8FB', sideMuted: '#98A4BE', chartBars: ['#141B2D', '#4B63D0', '#6E82E0', '#96A6EC', '#BAC5F3', '#DCE2FA']
+        }
+      },
+      {
+        id: 'refero-linear', code: 'R3', group: 'refero', groupLabel: 'Refero Popüler', tone: 'dark', layout: 'precision',
+        name: 'Refero Linear', tag: 'Midnight Precision Instrument',
+        desc: 'Obsidyen mat koyu yüzeyler (#08090A), jilet keskinliğinde 1px çizgiler, çinko etiketler ve ⌘K hızında teknik kusursuzluk.',
+        bestFor: 'Koyu mod seven profesyonel kullanıcılar ve hız odaklı operasyon masası.',
+        swatches: ['#08090A', '#111317', '#F7F8F8', '#5E6AD2', '#8A8F98'],
+        t: {
+          bg: '#08090A', surface: '#111317', surfaceAlt: '#181B21', ink: '#F7F8F8', muted: '#8A8F98',
+          rule: '#22252C', ruleStrong: '#303540', accent: '#5E6AD2', accentText: '#FFFFFF', accentSoft: '#1B1F38',
+          ok: '#4ADE80', okBg: '#102A1C', warn: '#FBBF24', warnBg: '#2A210D', danger: '#F87171', dangerBg: '#2F1518',
+          route: '#8B95F2', mapLand: '#181B21', mapAuth: '#212645',
+          radius: '12px', btnRadius: '8px', cardShadow: 'none',
+          headingClass: 'font-sans-ui font-medium tracking-[-0.03em]', isDark: true,
+          sideBg: '#0C0E12', sideInk: '#F7F8F8', sideMuted: '#8A8F98', chartBars: ['#5E6AD2', '#7E88E0', '#9EA6EA', '#4D5566', '#363C4A', '#262B36']
+        }
+      },
+      {
+        id: 'refero-steep', code: 'R4', group: 'refero', groupLabel: 'Refero Popüler', tone: 'light', layout: 'editorial',
+        name: 'Refero Steep', tag: 'Serif Analytics on Warm Paper',
+        desc: 'Sıcak krem kâğıt (#FBF6EE) üstünde zarif serif başlıklar, çelik mavisi veri grafikleri (#3A668C) ve mürekkep siyahı hap CTA’lar.',
+        bestFor: 'Analitik + editoryal sıcaklık; blog, raporlama ve kültür turizmi dengesi.',
+        swatches: ['#FBF6EE', '#FFFDF9', '#1D1B18', '#3A668C', '#D9CDBE'],
+        t: {
+          bg: '#FBF6EE', surface: '#FFFDF9', surfaceAlt: '#F3EBDF', ink: '#1D1B18', muted: '#645D54',
+          rule: '#E5DACB', ruleStrong: '#CFC1AE', accent: '#1D1B18', accentText: '#FFFDF9', accentSoft: '#EFE7DA',
+          ok: '#2A634A', okBg: '#DFEFE7', warn: '#9A5B13', warnBg: '#F9EBD4', danger: '#B83227', dangerBg: '#FCE4E1',
+          route: '#3A668C', mapLand: '#EFE7DA', mapAuth: '#D3E2EE',
+          radius: '18px', btnRadius: '9999px', cardShadow: '0 1px 2px rgba(29,27,24,0.05)',
+          headingClass: 'font-serif-ed font-bold tracking-[-0.02em]', isDark: false,
+          sideBg: '#1D1B18', sideInk: '#FBF6EE', sideMuted: '#B8AEA1', chartBars: ['#3A668C', '#5680A3', '#779BB8', '#9CB8CE', '#BDD0DF', '#DCE6EE']
+        }
+      },
+      {
+        id: 'refero-oryzo', code: 'R5', group: 'refero', groupLabel: 'Refero Popüler', tone: 'dark', layout: 'editorial',
+        name: 'Refero ORYZO', tag: 'Darkroom Product Editorial',
+        desc: 'Koyu espresso stüdyo zemini (#141210), orman yeşili kesim matı (#244735) ve sıcak kehribar/terakota vurgu (#D97736) ile dokunsal lüks.',
+        bestFor: 'Premium kültür turları, karakteristik marka ayrışması ve yüksek kontrast.',
+        swatches: ['#141210', '#1E1A16', '#F4EFE6', '#D97736', '#2E5E47'],
+        t: {
+          bg: '#141210', surface: '#1E1A16', surfaceAlt: '#28221D', ink: '#F4EFE6', muted: '#A89E91',
+          rule: '#312A23', ruleStrong: '#463C32', accent: '#D97736', accentText: '#141210', accentSoft: '#2E2015',
+          ok: '#56B881', okBg: '#172E22', warn: '#E9A94B', warnBg: '#2F2312', danger: '#F06A5B', dangerBg: '#321815',
+          route: '#D97736', mapLand: '#26211C', mapAuth: '#1D3B2C',
+          radius: '10px', btnRadius: '6px', cardShadow: 'none',
+          headingClass: 'font-serif-ed font-bold tracking-[-0.02em]', isDark: true,
+          sideBg: '#0E0C0A', sideInk: '#F4EFE6', sideMuted: '#A89E91', chartBars: ['#D97736', '#2E5E47', '#C48A5A', '#567867', '#6E5A49', '#42382F']
+        }
+      },
+
+      // === ÖZGÜN KONSEPTLER (5) ===
+      {
+        id: 'ozgun-pafta', code: '01', group: 'ozgun', groupLabel: 'Özgün Konsept', tone: 'light', layout: 'pafta',
+        name: 'HGK Pafta', tag: 'Kartografik Saha Atlası',
+        desc: '1:25.000 topoğrafik harita kâğıdı (#F3F5F4), Prusya mavisi (#1B4F72) tek etkileşim rengi, 1px saç çizgileri ve sıfır gölge.',
+        bestFor: 'Coğrafi yetki, yasal ciddiyet ve RehberAğı’na özgü Türkiye kimliği.',
+        swatches: ['#F3F5F4', '#14211B', '#1B4F72', '#1C6A3C', '#7E5226'],
+        t: {
+          bg: '#F3F5F4', surface: '#FFFFFF', surfaceAlt: '#E9EEEA', ink: '#14211B', muted: '#46554E',
+          rule: '#DCE3DE', ruleStrong: '#B4C2BA', accent: '#1B4F72', accentText: '#FFFFFF', accentSoft: '#E1ECF4',
+          ok: '#1C6A3C', okBg: '#D8ECDF', warn: '#7F5200', warnBg: '#F9EED4', danger: '#A23E18', dangerBg: '#F9E3DA',
+          route: '#7E5226', mapLand: '#E5ECE7', mapAuth: '#C6E3CF',
+          radius: '8px', btnRadius: '8px', cardShadow: 'none',
+          headingClass: 'font-sans-ui font-extrabold tracking-[-0.03em]', isDark: false,
+          sideBg: '#14211B', sideInk: '#EEF3F0', sideMuted: '#A8B7AF', chartBars: ['#1B4F72', '#1C6A3C', '#5F849C', '#609777', '#98B0C0', '#C6D3DC']
+        }
+      },
+      {
+        id: 'ozgun-anadolu', code: '02', group: 'ozgun', groupLabel: 'Özgün Konsept', tone: 'light', layout: 'editorial',
+        name: 'Anadolu Editoryal', tag: 'Sıcak Traverten & Kültür Dergisi',
+        desc: 'Sıcak traverten kâğıt (#F6F1E7), serif başlık, keskin 3px mimari köşeler ve Kapadokya terakota aksiyonu (#A64223).',
+        bestFor: 'Butik kültür turizmi prestiji ve uzun metin okuma konforu.',
+        swatches: ['#F6F1E7', '#1A1714', '#A64223', '#2D5A43', '#DFD6C7'],
+        t: {
+          bg: '#F6F1E7', surface: '#FCF9F3', surfaceAlt: '#EFE8DA', ink: '#1A1714', muted: '#5B5349',
+          rule: '#DFD6C7', ruleStrong: '#C5B8A3', accent: '#A64223', accentText: '#FFFFFF', accentSoft: '#F6E3DC',
+          ok: '#2D5A43', okBg: '#DFECE5', warn: '#8C5A08', warnBg: '#F7ECD5', danger: '#9B2C2C', dangerBg: '#F9E1E1',
+          route: '#A64223', mapLand: '#EAE1D1', mapAuth: '#D3E3D9',
+          radius: '3px', btnRadius: '3px', cardShadow: 'none',
+          headingClass: 'font-serif-ed font-bold tracking-[-0.02em]', isDark: false,
+          sideBg: '#231E1A', sideInk: '#F6F1E7', sideMuted: '#BDB3A5', chartBars: ['#A64223', '#2D5A43', '#C26F54', '#5F8773', '#D4A594', '#DFD6C7']
+        }
+      },
+      {
+        id: 'ozgun-isvicre', code: '03', group: 'ozgun', groupLabel: 'Özgün Konsept', tone: 'light', layout: 'swiss',
+        name: 'İsviçre Operasyon', tag: 'Terminal & Hareket Çizelgesi',
+        desc: 'SBB / Bloomberg hızı — monospace görev kodları, sol kenar durum çizgileri, yüksek veri yoğunluğu ve sinyal amberi.',
+        bestFor: 'Yoğun sezon acente operasyon masası ve 0 hata tarama hızı.',
+        swatches: ['#F4F6F9', '#0B1220', '#0F4C81', '#B45309', '#94A3B8'],
+        t: {
+          bg: '#F4F6F9', surface: '#FFFFFF', surfaceAlt: '#EDF1F6', ink: '#0B1220', muted: '#475569',
+          rule: '#D5DDE7', ruleStrong: '#94A3B8', accent: '#0F4C81', accentText: '#FFFFFF', accentSoft: '#E0ECF7',
+          ok: '#157347', okBg: '#DCF4E7', warn: '#B45309', warnBg: '#FEF3C7', danger: '#B91C1C', dangerBg: '#FEE2E2',
+          route: '#0F4C81', mapLand: '#E7EDF4', mapAuth: '#CFE2F3',
+          radius: '4px', btnRadius: '4px', cardShadow: 'none',
+          headingClass: 'font-sans-ui font-black tracking-[-0.02em] uppercase', isDark: false,
+          sideBg: '#0B1220', sideInk: '#F8FAFC', sideMuted: '#94A3B8', chartBars: ['#0B1220', '#0F4C81', '#3B74A6', '#64748B', '#94A3B8', '#CBD5E1']
+        }
+      },
+      {
+        id: 'ozgun-ege', code: '04', group: 'ozgun', groupLabel: 'Özgün Konsept', tone: 'light', layout: 'pafta',
+        name: 'Ege Modernist', tag: 'Kireç Beyazı, Çivit & Pirinç Mühür',
+        desc: 'Akdeniz taş mimarisi — kireç beyazı yüzeyler, derin çivit lacivert (#102A43) ve mat pirinç doğrulama mührü (#9A6B22).',
+        bestFor: 'Ferah kurumsal güven ve güçlü marka ağırlığı.',
+        swatches: ['#F8F9F7', '#102A43', '#9A6B22', '#15616D', '#D9E2EC'],
+        t: {
+          bg: '#F8F9F7', surface: '#FFFFFF', surfaceAlt: '#EFF2F5', ink: '#102A43', muted: '#486581',
+          rule: '#D9E2EC', ruleStrong: '#BCCCDC', accent: '#102A43', accentText: '#FFFFFF', accentSoft: '#E6EEF5',
+          ok: '#15616D', okBg: '#DBF0F2', warn: '#9A6B22', warnBg: '#F8EFE0', danger: '#A61B1B', dangerBg: '#FCE4E4',
+          route: '#9A6B22', mapLand: '#E8EEF2', mapAuth: '#CBE5E8',
+          radius: '12px', btnRadius: '10px', cardShadow: '0 1px 2px rgba(16,42,67,0.05)',
+          headingClass: 'font-sans-ui font-extrabold tracking-[-0.03em]', isDark: false,
+          sideBg: '#102A43', sideInk: '#F9FAF8', sideMuted: '#A7BACD', chartBars: ['#102A43', '#15616D', '#9A6B22', '#486581', '#829AB1', '#BCCCDC']
+        }
+      },
+      {
+        id: 'ozgun-gece', code: '05', group: 'ozgun', groupLabel: 'Özgün Konsept', tone: 'dark', layout: 'precision',
+        name: 'Gece Sahası', tag: 'Nocturne Saha Kokpiti (Koyu-İlk)',
+        desc: 'Mor/neon klişesiz gerçek düşük parlaklıklı mat koyu yüzeyler (#0C1117), sıcak kehribar aksiyon (#E6A117) ve adaçayı müsaitlik.',
+        bestFor: 'Gece transferi / otobüs içi düşük ışık kullanımı ve göz yormayan saha deneyimi.',
+        swatches: ['#0C1117', '#141C25', '#E6A117', '#34D399', '#EEF2F6'],
+        t: {
+          bg: '#0C1117', surface: '#141C25', surfaceAlt: '#1B2532', ink: '#EEF2F6', muted: '#93A4B7',
+          rule: '#243242', ruleStrong: '#34465B', accent: '#E6A117', accentText: '#0C1117', accentSoft: '#2A2312',
+          ok: '#34D399', okBg: '#0F2922', warn: '#FBBF24', warnBg: '#2B220F', danger: '#F87171', dangerBg: '#2E1519',
+          route: '#E6A117', mapLand: '#1B2532', mapAuth: '#17372D',
+          radius: '10px', btnRadius: '8px', cardShadow: 'none',
+          headingClass: 'font-sans-ui font-bold tracking-[-0.025em]', isDark: true,
+          sideBg: '#080C10', sideInk: '#EEF2F6', sideMuted: '#8899AC', chartBars: ['#E6A117', '#34D399', '#93A4B7', '#55697F', '#34465B', '#243242']
+        }
+      }
+    ];
+
+    const state = {
+      group: 'all',
+      tone: 'all',
+      query: '',
+      conceptId: 'refero-ui',
+      screen: 'vitrin',
+      vp: 'desktop',
+      jobId: 'kapadokya',
+      saved: new Set(['efes']),
+      favorites: new Set(['refero-ui', 'ozgun-pafta']),
+      authMode: 'login',
+      appSearch: '',
+      verifications: [
+        { id: 'v1', name: 'Elif Aksoy', role: 'Profesyonel Turist Rehberi', doc: '50-001189 · NERO', status: 'pending' },
+        { id: 'v2', name: 'Doğu Karadeniz Keşif Turizm', role: 'Seyahat Acentesi', doc: 'B-14209 · B Grubu', status: 'pending' }
+      ]
+    };
+
+    function getFilteredConcepts() {
+      const q = state.query.trim().toLowerCase();
+      return CONCEPTS.filter(c => {
+        if (state.group !== 'all' && c.group !== state.group) return false;
+        if (state.tone !== 'all' && c.tone !== state.tone) return false;
+        if (q && !(c.name + ' ' + c.tag + ' ' + c.desc + ' ' + c.code).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function getActiveConcept() {
+      const list = getFilteredConcepts();
+      const found = list.find(c => c.id === state.conceptId);
+      if (found) return found;
+      if (list.length > 0) { state.conceptId = list[0].id; return list[0]; }
+      return CONCEPTS[0];
+    }
+
+    function turkeySvg(t, compact = false) {
+      return `
+        <svg viewBox="0 0 300 128" style="width:100%;height:${compact ? 96 : 126}px;display:block" aria-label="Türkiye yetki haritası">
+          <path d="M14.69 9.95 L37.12 4.97 L53.35 18.91 L72.69 19.9 L82.74 21.89 L80.42 33.83 L75.78 41.79 L68.05 44.78 L57.22 51.74 L41.76 61.69 L20.1 60.7 L16.24 56.72 L20.1 52.74 L7.73 53.73 L9.28 43.78 L12.37 40.8 L6.19 31.84 L6.96 28.86 L11.6 18.91 Z" fill="${t.mapAuth}" stroke="${t.route}" stroke-opacity="0.55" stroke-width="0.9"/>
+          <path d="M20.1 60.7 L41.76 61.69 L57.22 51.74 L68.05 44.78 L73.46 52.74 L81.97 63.68 L89.7 69.65 L85.06 77.61 L71.14 87.56 L63.41 99.5 L58.77 111.44 L54.13 110.45 L40.21 108.46 L27.84 103.48 L25.52 86.57 L10.83 77.61 L17.78 69.65 L19.33 61.69 Z" fill="${t.mapAuth}" stroke="${t.route}" stroke-opacity="0.55" stroke-width="0.9"/>
+          <path d="M58.77 111.44 L63.41 99.5 L71.14 87.56 L85.06 77.61 L98.98 95.52 L122.18 103.48 L142.28 93.53 L163.93 77.61 L174.76 73.63 L188.68 87.56 L182.49 97.51 L172.44 111.44 L170.12 117.41 L163.93 125.37 L159.29 122.39 L163.16 111.44 L157.75 108.46 L139.19 107.46 L128.36 117.41 L111.35 122.39 L98.98 112.44 L78.87 105.47 L75.78 111.44 L71.14 117.41 L61.86 119.4 Z" fill="${t.mapAuth}" stroke="${t.route}" stroke-opacity="0.55" stroke-width="0.9"/>
+          <path d="M80.42 33.83 L92.79 33.83 L105.16 28.86 L119.08 23.88 L128.36 31.84 L139.19 41.79 L160.84 45.77 L182.49 37.81 L197.95 43.78 L197.95 51.74 L188.68 65.67 L174.76 73.63 L163.93 77.61 L142.28 93.53 L122.18 103.48 L98.98 95.52 L85.06 77.61 L89.7 69.65 L81.97 63.68 L73.46 52.74 L68.05 44.78 L75.78 41.79 Z" fill="${t.mapAuth}" stroke="${t.route}" stroke-opacity="0.55" stroke-width="0.9"/>
+          <path d="M82.74 21.89 L95.88 14.93 L103.62 9.95 L122.18 3.98 L146.92 2.99 L153.11 10.95 L165.48 17.91 L176.3 20.9 L190.22 22.89 L218.06 23.88 L230.43 22.89 L238.16 18.91 L246.67 13.93 L256.72 17.91 L247.44 28.86 L231.98 38.81 L213.42 41.79 L197.95 43.78 L182.49 37.81 L160.84 45.77 L139.19 41.79 L128.36 31.84 L119.08 23.88 L105.16 28.86 L92.79 33.83 L80.42 33.83 Z" fill="${t.mapLand}" stroke="${t.route}" stroke-opacity="0.4" stroke-width="0.8"/>
+          <path d="M246.67 13.93 L262.91 12.94 L276.83 21.89 L279.92 29.85 L296.93 49.75 L290.75 55.72 L286.11 65.67 L289.2 75.62 L293.84 91.54 L289.2 102.49 L273.73 98.51 L272.19 91.54 L258.27 83.58 L244.35 77.61 L231.98 71.64 L216.51 77.61 L202.59 83.58 L188.68 87.56 L174.76 73.63 L188.68 65.67 L197.95 51.74 L197.95 43.78 L213.42 41.79 L231.98 38.81 L247.44 28.86 L256.72 17.91 Z" fill="${t.mapLand}" stroke="${t.route}" stroke-opacity="0.4" stroke-width="0.8"/>
+          <path d="M188.68 87.56 L202.59 83.58 L216.51 77.61 L231.98 71.64 L244.35 77.61 L258.27 83.58 L272.19 91.54 L273.73 98.51 L256.72 97.51 L241.26 102.49 L222.7 110.45 L207.23 109.45 L191.77 106.47 L177.85 109.45 L172.44 111.44 L182.49 97.51 Z" fill="${t.mapLand}" stroke="${t.route}" stroke-opacity="0.4" stroke-width="0.8"/>
+          <polyline points="52.27,23.68 23.82,75.22 78.87,105.47 140.89,71.24" fill="none" stroke="${t.route}" stroke-width="1.6" stroke-dasharray="4 2.5" stroke-linecap="round"/>
+          <circle cx="46" cy="86" r="3.2" fill="${t.accent}" stroke="${t.surface}" stroke-width="1.1"/>
+          <circle cx="154" cy="76" r="3.2" fill="${t.accent}" stroke="${t.surface}" stroke-width="1.1"/>
+          <rect x="49.5" y="21" width="5" height="5" fill="${t.ink}" stroke="${t.surface}" stroke-width="1"/>
+          <rect x="138" y="68.5" width="5" height="5" fill="${t.ink}" stroke="${t.surface}" stroke-width="1"/>
+        </svg>
+      `;
+    }
+
+    function qrSvg(ink, bg) {
+      return `
+        <svg viewBox="0 0 100 100" style="width:96px;height:96px;display:block" aria-label="QR saha denetimi">
+          <rect width="100" height="100" fill="${bg}"/>
+          <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="${ink}" stroke-width="6"/><rect x="14" y="14" width="10" height="10" rx="2" fill="${ink}"/>
+          <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="${ink}" stroke-width="6"/><rect x="76" y="14" width="10" height="10" rx="2" fill="${ink}"/>
+          <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="${ink}" stroke-width="6"/><rect x="14" y="76" width="10" height="10" rx="2" fill="${ink}"/>
+          <rect x="42" y="10" width="8" height="8" fill="${ink}"/><rect x="52" y="20" width="8" height="8" fill="${ink}"/>
+          <rect x="42" y="36" width="16" height="8" fill="${ink}"/><rect x="10" y="44" width="14" height="8" fill="${ink}"/>
+          <rect x="34" y="48" width="10" height="10" fill="${ink}"/><rect x="52" y="46" width="16" height="8" fill="${ink}"/>
+          <rect x="76" y="44" width="14" height="14" fill="${ink}"/><rect x="44" y="68" width="12" height="12" fill="${ink}"/>
+          <rect x="64" y="66" width="10" height="10" fill="${ink}"/><rect x="78" y="78" width="14" height="14" fill="${ink}"/>
+        </svg>
+      `;
+    }
+
+    function renderVitrin(c, m) {
+      const t = c.t;
+      const isBento = c.layout === 'bento';
+      const isFintech = c.layout === 'fintech';
+      const pad = m ? '20px' : '36px';
+
+      const nav = `
+        <div style="background:${t.surface};border-bottom:1px solid ${t.rule};padding:0 ${pad};">
+          <div style="min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <span style="width:28px;height:28px;border-radius:${c.id === 'ozgun-anadolu' ? '2px' : '7px'};background:${t.accent};color:${t.accentText};display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">R</span>
+              <span class="${t.headingClass}" style="font-size:16px;color:${t.ink};">RehberAğı</span>
+              ${c.layout === 'precision' || c.layout === 'swiss' ? `<span class="font-mono-tech" style="font-size:11px;padding:2px 6px;border:1px solid ${t.ruleStrong};border-radius:4px;color:${t.muted};">6326 · 2026</span>` : ''}
+            </div>
+            ${!m ? `<div style="display:flex;gap:20px;font-size:13px;color:${t.muted};font-weight:500;"><span>Nasıl çalışır</span><span>2026 Tarife</span><span>Üyelik</span><span>Blog</span></div>` : ''}
+            <div style="display:flex;gap:8px;">
+              <button data-goto="auth" style="min-height:36px;padding:0 13px;border-radius:${t.btnRadius};border:1px solid ${t.ruleStrong};background:transparent;color:${t.ink};font-size:13px;font-weight:600;cursor:pointer;">Oturum aç</button>
+              <button data-goto="auth" style="min-height:36px;padding:0 15px;border-radius:${t.btnRadius};border:none;background:${t.accent};color:${t.accentText};font-size:13px;font-weight:600;cursor:pointer;">Kayıt ol</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (isBento) {
+        // Signature Refero Ui Centered Minimal Hero + 4-Column Bento Workshop
+        return `
+          <div style="background:${t.bg};color:${t.ink};">
+            ${nav}
+            <div style="background:${t.surface};border-bottom:1px solid ${t.rule};padding:${m ? '34px 20px' : '52px 36px'};text-align:center;">
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:9999px;background:${t.bg};font-size:12px;font-weight:500;color:${t.ink};margin-bottom:16px;">2026 TUREB net taban ücret koruması aktif →</span>
+              <h2 class="${t.headingClass}" style="margin:0 auto;max-width:720px;font-size:${m ? '30px' : '46px'};line-height:1.08;color:${t.ink};">Türkiye’nin yasal uyumlu rehber ve acente ağı</h2>
+              <p style="margin:14px auto 0;max-width:560px;font-size:15.5px;line-height:1.55;color:${t.muted};">6326 sayılı Kanun, TUREB ve TÜRSAB standartlarında belge doğrulamalı görevlendirme, taban ücret kilidi ve zaman damgalı dijital sözleşme.</p>
+              <div style="margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+                <button data-goto="app" style="min-height:44px;padding:0 20px;border-radius:${t.btnRadius};border:none;background:${t.accent};color:${t.accentText};font-size:14px;font-weight:600;cursor:pointer;">Acente Hesabı Aç →</button>
+                <button data-goto="app" style="min-height:44px;padding:0 20px;border-radius:${t.btnRadius};border:none;background:${t.bg};color:${t.ink};font-size:14px;font-weight:600;cursor:pointer;">Profesyonel Turist Rehberi Kaydı</button>
+              </div>
+            </div>
+
+            <div style="padding:${m ? '20px' : '28px 36px'};display:grid;grid-template-columns:${m ? '1fr' : 'repeat(4,1fr)'};gap:14px;">
+              <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <span style="padding:4px 10px;border-radius:9999px;background:${t.ink};color:${t.accentText};font-size:11.5px;font-weight:600;">Ülkesel</span>
+                  <span style="padding:4px 10px;border-radius:9999px;background:${t.bg};color:${t.ink};font-size:11.5px;font-weight:500;">Bölgesel</span>
+                  <span style="padding:4px 10px;border-radius:9999px;border:1px solid ${t.rule};color:${t.muted};font-size:11.5px;">38 Dil</span>
+                </div>
+                <div style="background:${t.surfaceAlt};border:1px solid ${t.rule};border-radius:14px;padding:10px 12px;font-size:12px;display:grid;gap:6px;">
+                  <div style="display:flex;justify-content:space-between;"><span style="color:${t.muted};">Günlük Tur</span><strong class="tabular">₺5.566</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:${t.muted};">Paket Tur</span><strong class="tabular">₺6.708</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:${t.muted};">Transfer</span><strong class="tabular">₺2.790</strong></div>
+                </div>
+                <div style="font-size:11.5px;color:${t.muted};">2026 TUREB net taban kilidi</div>
+              </div>
+
+              <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                <div><div style="font-weight:600;font-size:14px;">Bölgesel Görevler</div><div style="font-size:11.5px;color:${t.muted};">7 coğrafi bölge</div></div>
+                ${turkeySvg(t, true)}
+                <div style="height:44px;display:flex;align-items:flex-end;gap:5px;">
+                  ${[78, 95, 65, 72, 42, 28].map((h, i) => `<div style="flex:1;height:${h}%;border-radius:6px;background:${t.chartBars[i]};"></div>`).join('')}
+                </div>
+              </div>
+
+              <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:${t.muted};">ÖRNEK HAKEDİŞ</div>
+                  <div class="tabular" style="font-size:28px;font-weight:600;letter-spacing:-0.03em;margin-top:2px;">₺22.800</div>
+                  <div style="font-size:12px;color:${t.muted};">3 gün × ₺7.600 · Kapadokya</div>
+                </div>
+                <div style="font-size:12px;border-top:1px solid ${t.rule};padding-top:10px;display:grid;gap:6px;">
+                  <div style="display:flex;justify-content:space-between;"><span style="color:${t.muted};">Takvim</span><strong>2/3 gün · 24 Ara sor</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:${t.muted};">Yetki Engeli</span><strong style="color:${t.danger};">Yok</strong></div>
+                </div>
+                <button data-goto="app" style="min-height:38px;border-radius:9999px;border:none;background:${t.ink};color:${t.accentText};font-size:12px;font-weight:600;cursor:pointer;">İlanı İncele</button>
+              </div>
+
+              <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:10px;">
+                <div style="padding:10px;border-radius:16px;background:${t.surfaceAlt};border:1px solid ${t.rule};">${qrSvg(t.ink, t.surface)}</div>
+                <div>
+                  <div style="font-weight:600;font-size:14px;">QR Saha Denetimi</div>
+                  <div style="font-size:11.5px;color:${t.muted};margin-top:3px;">TCKN alınmaz · maskeli sicil doğrulaması</div>
+                </div>
+                <span class="tabular" style="padding:4px 10px;border-radius:9999px;border:1px solid ${t.rule};font-size:11px;color:${t.muted};">RA-2026-8401</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Asymmetric Studio Hero (Mercury Fintech, Linear/Gece Precision, Steep/Anadolu/ORYZO Editorial, Pafta/İsviçre/Ege)
+      return `
+        <div style="background:${t.bg};color:${t.ink};">
+          ${nav}
+          <div style="padding:${m ? '26px 20px' : '42px 36px'};display:grid;grid-template-columns:${m ? '1fr' : '1.15fr 0.95fr'};gap:${m ? '22px' : '36px'};align-items:start;border-bottom:1px solid ${t.rule};">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="font-mono-tech" style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:${t.accent};font-weight:700;">
+                ${c.tag} · 6326 SAYILI KANUN
+              </div>
+              <h2 class="${t.headingClass}" style="margin:0;font-size:${m ? '28px' : '40px'};line-height:1.12;color:${t.ink};">
+                Türkiye’nin yasal uyumlu rehber ve acente ağı
+              </h2>
+              <p style="margin:0;font-size:15px;line-height:1.62;color:${t.muted};max-width:52ch;">
+                TUREB ve TÜRSAB belge doğrulaması, 2026 taban ücret kilidi ve zaman damgalı dijital sözleşme. Telefon ve masaüstünde tek hesapla çalışır.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+                <button data-goto="app" style="min-height:44px;padding:0 18px;border-radius:${t.btnRadius};border:none;background:${t.accent};color:${t.accentText};font-weight:700;font-size:14px;cursor:pointer;">Acente Hesabı Aç</button>
+                <button data-goto="app" style="min-height:44px;padding:0 18px;border-radius:${t.btnRadius};border:1px solid ${t.ruleStrong};background:${t.surface};color:${t.ink};font-weight:600;font-size:14px;cursor:pointer;">Profesyonel Turist Rehberi Kaydı</button>
+              </div>
+              <div style="font-size:13px;color:${t.muted};">
+                Kayıtlı hesabın var mı? <button data-goto="auth" style="background:none;border:none;padding:0;color:${t.accent};font-weight:700;text-decoration:underline;cursor:pointer;">Oturum aç →</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:14px;border-top:1px solid ${t.rule};">
+                <div><div class="tabular" style="font-weight:800;font-size:15px;">₺5.566+</div><div style="font-size:12px;color:${t.muted};">2026 TUREB taban</div></div>
+                <div><div class="tabular" style="font-weight:800;font-size:15px;">7 bölge · 38 dil</div><div style="font-size:12px;color:${t.muted};">Kokart yetkisi</div></div>
+                <div><div class="tabular" style="font-weight:800;font-size:15px;">QR Sözleşme</div><div style="font-size:12px;color:${t.muted};">Saha denetimi</div></div>
+              </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="background:${isFintech ? t.sideBg : t.surface};color:${isFintech ? t.sideInk : t.ink};border:1px solid ${isFintech ? t.sideBg : t.ruleStrong};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span class="font-mono-tech" style="font-size:11px;font-weight:700;color:${isFintech ? t.sideMuted : t.muted};">YETKİ &amp; ROTA PAFTASI</span>
+                  <span class="tabular" style="font-size:11.5px;font-weight:700;color:${isFintech ? '#96A6EC' : t.ok};">4 AKTİF BÖLGE</span>
+                </div>
+                ${turkeySvg(isFintech ? { ...t, mapLand: '#202A42', mapAuth: '#2C3D6B', route: '#96A6EC', ink: '#FFFFFF', surface: '#141B2D', accent: '#6E82E0' } : t)}
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid ${isFintech ? 'rgba(255,255,255,0.12)' : t.rule};display:flex;justify-content:space-between;font-size:12px;color:${isFintech ? t.sideMuted : t.muted};">
+                  <span>Bölgesel kokart + dil denetimi</span>
+                  <strong style="color:${isFintech ? '#FFFFFF' : t.ink};">2026 Mevzuat</strong>
+                </div>
+              </div>
+
+              <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};overflow:hidden;">
+                <div style="padding:10px 14px;background:${t.surfaceAlt};border-bottom:1px solid ${t.rule};display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:${t.muted};">
+                  <span>2026 TUREB NET TARİFE</span><span>YABANCI DİL</span>
+                </div>
+                ${[['Günlük Tur', 'gün', '₺5.566'], ['Paket Tur', 'gün', '₺6.708'], ['Transfer / Gece', 'sefer', '₺2.790'], ['Aylık Görev', 'ay', '₺55.620']].map((r, i) => `
+                  <div style="padding:9px 14px;display:flex;justify-content:space-between;font-size:13px;${i ? `border-top:1px solid ${t.rule};` : ''}">
+                    <span><strong>${r[0]}</strong> <span style="color:${t.muted};">/ ${r[1]}</span></span>
+                    <span class="tabular font-mono-tech" style="font-weight:700;">${r[2]}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Ruled Pillars -->
+          <div style="padding:${m ? '20px' : '26px 36px'};display:grid;grid-template-columns:${m ? '1fr' : 'repeat(3,1fr)'};gap:18px;">
+            ${[
+              ['01', 'Belge doğrulaması zorunlu', 'Profesyonel turist rehberi ruhsatnamesi ve TÜRSAB belgesi doğrulanmadan işlem açılmaz.'],
+              ['02', 'Taban ücret sistem kilidi', '2026 TUREB tabanının altında ilan, teklif ve eşleşme istemci + veritabanında engellenir.'],
+              ['03', 'Eşleşme öncesi KVKK', 'TCKN alınmaz; telefon ve sicil bilgisi yalnız onaylı eşleşmede taraflara açılır.']
+            ].map(p => `
+              <div style="border-top:2px solid ${p[0] === '01' ? t.accent : t.ruleStrong};padding-top:10px;">
+                <div class="font-mono-tech tabular" style="font-size:11.5px;font-weight:700;color:${t.accent};">${p[0]}</div>
+                <div style="font-weight:700;font-size:14px;margin-top:3px;">${p[1]}</div>
+                <p style="margin:5px 0 0;font-size:12.5px;line-height:1.55;color:${t.muted};">${p[2]}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderApp(c, m) {
+      const t = c.t;
+      const q = state.appSearch.trim().toLowerCase();
+      const filteredJobs = JOBS.filter(j => !q || (j.title + ' ' + j.route + ' ' + j.lang + ' ' + j.region).toLowerCase().includes(q));
+      const sel = filteredJobs.find(j => j.id === state.jobId) || filteredJobs[0] || JOBS[0];
+      const isSaved = state.saved.has(sel.id);
+
+      const stBadge = (s) => s === 'ok' ? `background:${t.okBg};color:${t.ok};` : s === 'partial' ? `background:${t.warnBg};color:${t.warn};` : `background:${t.dangerBg};color:${t.danger};`;
+
+      return `
+        <div style="background:${t.bg};color:${t.ink};">
+          <div style="background:${t.surface};border-bottom:1px solid ${t.rule};padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="${t.headingClass}" style="font-size:18px;">Keşfet</span>
+              <span class="tabular" style="font-size:12px;color:${t.muted};">3 ilana başvurabilirsin</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <input id="stage-app-search" value="${state.appSearch}" placeholder="Şehir, dil, tur ara…" style="height:36px;padding:0 12px;border-radius:${t.btnRadius};border:1px solid ${t.ruleStrong};background:${t.bg};color:${t.ink};font-size:12.5px;width:${m ? '160px' : '210px'};" />
+              <span style="padding:5px 11px;border-radius:${t.btnRadius};border:1px solid ${t.rule};background:${t.surfaceAlt};font-size:12px;font-weight:600;">Kayıtlı (${state.saved.size})</span>
+              <span style="padding:5px 11px;border-radius:${t.btnRadius};background:${t.okBg};color:${t.ok};font-size:12px;font-weight:700;">Tekliflere Açık</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:${m ? '1fr' : '1.05fr 0.95fr'};">
+            <div style="border-right:${m ? 'none' : `1px solid ${t.rule}`};">
+              ${filteredJobs.length === 0 ? `<div style="padding:28px;text-align:center;color:${t.muted};font-size:13px;">Eşleşen ilan bulunamadı.</div>` : filteredJobs.map(j => {
+                const act = j.id === sel.id;
+                const bar = j.status === 'ok' ? t.ok : j.status === 'partial' ? t.warn : t.danger;
+                return `
+                  <div data-select-job="${j.id}" style="cursor:pointer;padding:14px 16px;background:${act ? t.accentSoft : t.surface};border-bottom:1px solid ${t.rule};border-left:3px solid ${act ? t.accent : c.layout === 'swiss' ? bar : 'transparent'};">
+                    <div style="display:flex;justify-content:space-between;gap:10px;">
+                      <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:${t.muted};">
+                          ${c.layout === 'swiss' || c.layout === 'precision' ? `<span class="font-mono-tech" style="font-weight:700;color:${t.accent};">${j.code}</span>` : ''}
+                          <span class="font-mono-tech" style="font-weight:700;">${j.region}</span>
+                          <span class="tabular">· ${j.dates} · ${j.qty}</span>
+                          ${j.urgent ? `<span style="padding:1px 6px;border-radius:${t.btnRadius};background:${t.warnBg};color:${t.warn};font-weight:700;">Acil Depar</span>` : ''}
+                        </div>
+                        <div style="font-weight:700;font-size:14.5px;margin-top:3px;">${j.title}</div>
+                        <div style="font-size:12px;color:${t.muted};margin-top:2px;">${j.route} · ${j.lang}</div>
+                        <div style="margin-top:7px;display:inline-block;padding:2px 9px;border-radius:${t.btnRadius};font-size:11.5px;font-weight:600;${stBadge(j.status)}">${j.statusText}</div>
+                      </div>
+                      <div style="text-align:right;flex-shrink:0;">
+                        <div class="tabular" style="font-weight:800;font-size:16px;">${j.total}</div>
+                        <div class="tabular" style="font-size:11.5px;color:${t.muted};">${j.unitFee}</div>
+                        <div style="font-size:11px;font-weight:600;color:${t.ok};margin-top:2px;">${j.floorNote}</div>
+                        ${state.saved.has(j.id) ? `<div style="font-size:11px;color:${t.accent};font-weight:700;margin-top:3px;">★ Kayıtlı</div>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="background:${t.surface};padding:20px;display:flex;flex-direction:column;gap:15px;">
+              <div style="display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid ${t.rule};">
+                <div>
+                  <div class="font-mono-tech" style="font-size:11px;color:${t.muted};font-weight:700;">${sel.region} · ${sel.dates} · ${sel.qty}</div>
+                  <h3 class="${t.headingClass}" style="margin:4px 0 0;font-size:20px;line-height:1.25;">${sel.title}</h3>
+                  <div style="font-size:12.5px;color:${t.muted};margin-top:4px;">${sel.agency} · <strong style="color:${t.ok};">${sel.tursab}</strong> · ★ ${sel.rating}</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div class="tabular" style="font-size:22px;font-weight:800;">${sel.total}</div>
+                  <div class="tabular" style="font-size:12px;color:${t.muted};">${sel.qty} × ${sel.unitFee}</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.05em;color:${t.muted};margin-bottom:7px;">TAKVİM TEYİDİ</div>
+                <div style="display:grid;grid-template-columns:repeat(${sel.days.length},1fr);gap:8px;margin-bottom:8px;">
+                  ${sel.days.map(d => `
+                    <div style="padding:8px 10px;border-radius:${t.radius === '24px' ? '14px' : t.radius};border:1px solid ${t.rule};background:${d.k === 'ok' ? t.okBg : t.warnBg};">
+                      <div class="tabular" style="font-weight:700;font-size:13px;">${d.d}</div>
+                      <div style="font-size:11.5px;font-weight:700;color:${d.k === 'ok' ? t.ok : t.warn};">${d.s}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div style="padding:8px 11px;border-radius:${t.radius === '24px' ? '12px' : t.radius};font-size:12.5px;font-weight:600;${stBadge(sel.status)}">${sel.statusText}</div>
+              </div>
+
+              <div style="border:1px solid ${t.rule};border-radius:${t.radius === '24px' ? '16px' : t.radius};overflow:hidden;font-size:13px;">
+                <div style="padding:9px 12px;border-bottom:1px solid ${t.rule};display:flex;justify-content:space-between;gap:8px;"><span style="color:${t.muted};">Buluşma</span><strong style="text-align:right;">${sel.meeting}</strong></div>
+                <div style="padding:9px 12px;border-bottom:1px solid ${t.rule};display:flex;justify-content:space-between;gap:8px;"><span style="color:${t.muted};">Kapsam</span><strong style="text-align:right;">${sel.includes}</strong></div>
+                <div style="padding:9px 12px;display:flex;justify-content:space-between;gap:8px;"><span style="color:${t.muted};">2026 TUREB</span><strong style="color:${t.ok};">${sel.floorNote}</strong></div>
+              </div>
+
+              <div style="display:flex;gap:10px;">
+                <button data-toggle-save="${sel.id}" style="min-height:44px;padding:0 16px;border-radius:${t.btnRadius};border:1px solid ${t.ruleStrong};background:${isSaved ? t.accentSoft : t.surface};color:${isSaved ? t.accent : t.ink};font-weight:700;font-size:13px;cursor:pointer;">${isSaved ? '★ Kaydedildi' : '☆ Kaydet'}</button>
+                <button ${sel.status === 'blocked' ? 'disabled' : ''} style="flex:1;min-height:44px;padding:0 16px;border-radius:${t.btnRadius};border:none;background:${sel.status === 'blocked' ? t.surfaceAlt : t.accent};color:${sel.status === 'blocked' ? t.danger : t.accentText};font-weight:700;font-size:14px;cursor:${sel.status === 'blocked' ? 'not-allowed' : 'pointer'};">${sel.status === 'blocked' ? 'Yetki Engeli · Başvurulamaz' : 'İlana Başvur'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuth(c, m) {
+      const t = c.t;
+      const isLogin = state.authMode === 'login';
+      return `
+        <div style="background:${t.bg};padding:${m ? '0' : '28px'};color:${t.ink};">
+          <div style="max-width:980px;margin:0 auto;display:grid;grid-template-columns:${m ? '1fr' : '0.88fr 1.12fr'};border:${m ? 'none' : `1px solid ${t.rule}`};border-radius:${m ? '0' : t.radius};box-shadow:${t.cardShadow};overflow:hidden;background:${t.surface};">
+            ${!m ? `
+              <div style="background:${t.sideBg};color:${t.sideInk};padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-right:1px solid ${t.rule};">
+                <div>
+                  <div style="font-weight:800;font-size:16px;">RehberAğı</div>
+                  <div style="font-size:12px;color:${t.sideMuted};margin-top:2px;">6326 &amp; 1618 Sayılı Kanunlara Uyumlu Çalışma Ağı</div>
+                  <h3 class="${t.headingClass}" style="margin:20px 0 14px;font-size:24px;line-height:1.2;color:${t.sideInk};">Profesyonel turist rehberleri ve acenteler için çalışma ağı.</h3>
+                  ${turkeySvg({ ...t, mapLand: t.sideBg === '#FAFAFA' ? '#EFEFEF' : 'rgba(255,255,255,0.06)', mapAuth: t.sideBg === '#FAFAFA' ? '#DCDCDC' : 'rgba(255,255,255,0.14)', route: t.sideBg === '#FAFAFA' ? '#737373' : t.route, ink: t.sideInk, surface: t.sideBg }, true)}
+                </div>
+                <div style="border-top:1px solid ${t.sideBg === '#FAFAFA' ? t.rule : 'rgba(255,255,255,0.14)'};padding-top:14px;display:grid;gap:10px;font-size:12.5px;">
+                  <div><strong>2026 TUREB taban koruması</strong><div style="color:${t.sideMuted};">Altında ilan ve teklif engellenir.</div></div>
+                  <div><strong>Şifresiz 6 haneli OTP</strong><div style="color:${t.sideMuted};">10 dakika geçerli tek kullanımlık kod.</div></div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="padding:${m ? '24px 20px' : '36px 40px'};background:${t.surface};display:flex;flex-direction:column;gap:16px;">
+              <div>
+                <h3 class="${t.headingClass}" style="margin:0;font-size:24px;">${isLogin ? 'Hesabına oturum aç' : 'Yeni hesap oluştur'}</h3>
+                <p style="margin:5px 0 0;font-size:13.5px;color:${t.muted};">Parola gerekmez. E-posta adresine 6 haneli doğrulama kodu göndeririz.</p>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:${t.surfaceAlt};border:1px solid ${t.rule};border-radius:${t.btnRadius};">
+                <button data-auth-mode="login" style="min-height:38px;border-radius:${t.btnRadius};border:${isLogin ? `1px solid ${t.ruleStrong}` : '1px solid transparent'};background:${isLogin ? t.surface : 'transparent'};color:${t.ink};font-weight:${isLogin ? '700' : '500'};font-size:13px;cursor:pointer;">Oturum aç</button>
+                <button data-auth-mode="signup" style="min-height:38px;border-radius:${t.btnRadius};border:${!isLogin ? `1px solid ${t.ruleStrong}` : '1px solid transparent'};background:${!isLogin ? t.surface : 'transparent'};color:${t.ink};font-weight:${!isLogin ? '700' : '500'};font-size:13px;cursor:pointer;">Kayıt ol</button>
+              </div>
+              <div style="display:grid;gap:12px;">
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;">Kurumsal veya kişisel e-posta</label>
+                  <input type="email" value="ayse.demir@rehberagi.com" style="width:100%;min-height:44px;padding:0 14px;border-radius:${t.btnRadius === '9999px' ? '14px' : t.btnRadius};border:1px solid ${t.ruleStrong};background:${t.bg};color:${t.ink};font-size:14px;" />
+                </div>
+                ${!isLogin ? `
+                  <div>
+                    <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;">Telefon numarası</label>
+                    <input type="tel" placeholder="05XX XXX XX XX" style="width:100%;min-height:44px;padding:0 14px;border-radius:${t.btnRadius === '9999px' ? '14px' : t.btnRadius};border:1px solid ${t.ruleStrong};background:${t.bg};color:${t.ink};font-size:14px;" />
+                  </div>
+                ` : ''}
+              </div>
+              <button style="min-height:46px;width:100%;border-radius:${t.btnRadius};border:none;background:${t.accent};color:${t.accentText};font-weight:700;font-size:14px;cursor:pointer;">${isLogin ? '6 Haneli Giriş Kodu Gönder' : 'Doğrulama Kodu Gönder ve Devam Et'}</button>
+              <p style="margin:0;font-size:12px;color:${t.muted};text-align:center;">${isLogin ? 'Tek kullanımlık 6 haneli kod 10 dakika içinde geçersiz olur.' : 'Telefon numaranız yalnızca onaylanmış eşleşmeden sonra paylaşılır.'}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdmin(c, m) {
+      const t = c.t;
+      const pendingCount = state.verifications.filter(v => v.status === 'pending').length;
+      return `
+        <div style="background:${t.bg};color:${t.ink};padding:${m ? '16px' : '24px'};display:grid;gap:16px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div class="font-mono-tech" style="font-size:11px;color:${t.muted};font-weight:700;">FİLAMENT v5.12 · REHBERAĞI YÖNETİM</div>
+              <h3 class="${t.headingClass}" style="margin:2px 0 0;font-size:22px;">Operasyon &amp; Analiz Paneli</h3>
+            </div>
+            <span class="tabular" style="padding:5px 12px;border-radius:${t.btnRadius};background:${pendingCount ? t.warnBg : t.okBg};color:${pendingCount ? t.warn : t.ok};font-size:12px;font-weight:700;">${pendingCount} bekleyen belge</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:${m ? 'repeat(2,1fr)' : 'repeat(4,1fr)'};gap:12px;">
+            ${[
+              ['DOĞRULANMIŞ REHBER', '142', 'TUREB eylemli', false],
+              ['TÜRSAB ACENTE', '38', 'A/B/C Grubu', false],
+              ['KESİNLEŞEN HACİM', '₺842.400', '34 aktif sözleşme', false],
+              ['MAIL OUTBOX (DEAD)', '2', 'Yeniden kuyruğa al', true]
+            ].map(k => `
+              <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:16px;">
+                <div style="font-size:11px;letter-spacing:0.05em;color:${t.muted};font-weight:600;">${k[0]}</div>
+                <div class="tabular" style="font-size:24px;font-weight:700;margin-top:4px;color:${k[3] ? t.danger : t.ink};">${k[1]}</div>
+                <div style="font-size:12px;color:${t.muted};margin-top:2px;">${k[2]}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="display:grid;grid-template-columns:${m ? '1fr' : '1.15fr 0.85fr'};gap:14px;">
+            <!-- Interactive Pending Moderation Table -->
+            <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;overflow-x:auto;">
+              <div style="font-weight:700;font-size:14.5px;margin-bottom:12px;">Acil Belge İnceleme Kuyruğu (Canlı Dene)</div>
+              <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+                <thead>
+                  <tr style="border-bottom:1px solid ${t.rule};color:${t.muted};text-align:left;font-size:11px;">
+                    <th style="padding:6px 8px 6px 0;">Başvuran</th><th style="padding:6px 8px;">Belge</th><th style="padding:6px 0 6px 8px;text-align:right;">Aksiyon</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.verifications.map(v => `
+                    <tr style="border-bottom:1px solid ${t.rule};">
+                      <td style="padding:10px 8px 10px 0;"><div style="font-weight:600;">${v.name}</div><div style="font-size:11px;color:${t.muted};">${v.role}</div></td>
+                      <td class="font-mono-tech tabular" style="padding:10px 8px;font-size:11.5px;color:${t.muted};">${v.doc}</td>
+                      <td style="padding:10px 0 10px 8px;text-align:right;white-space:nowrap;">
+                        ${v.status === 'pending' ? `
+                          <button data-verify="${v.id}:approved" style="padding:5px 10px;border-radius:${t.btnRadius};border:none;background:${t.accent};color:${t.accentText};font-size:11.5px;font-weight:600;cursor:pointer;">Onayla</button>
+                          <button data-verify="${v.id}:rejected" style="padding:5px 10px;border-radius:${t.btnRadius};border:1px solid ${t.ruleStrong};background:transparent;color:${t.danger};font-size:11.5px;font-weight:600;cursor:pointer;margin-left:4px;">Reddet</button>
+                        ` : `
+                          <span style="padding:4px 10px;border-radius:${t.btnRadius};font-size:11.5px;font-weight:700;${v.status === 'approved' ? `background:${t.okBg};color:${t.ok};` : `background:${t.dangerBg};color:${t.danger};`}">${v.status === 'approved' ? 'Onaylandı · audit_log' : 'Reddedildi'}</span>
+                        `}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Regional Bar Chart -->
+            <div style="background:${t.surface};border:1px solid ${t.rule};border-radius:${t.radius};box-shadow:${t.cardShadow};padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="font-weight:700;font-size:14.5px;">Bölgesel İlan Yoğunluğu</div>
+                <div style="font-size:12px;color:${t.muted};">7 coğrafi bölge canlı dağılım</div>
+              </div>
+              <div style="height:120px;display:flex;align-items:flex-end;gap:10px;padding-top:16px;">
+                ${[['Mar', 84], ['Ege', 96], ['Akd', 66], ['İçA', 74], ['Kar', 44], ['Doğu', 28]].map((b, i) => `
+                  <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;">
+                    <div style="width:100%;height:${b[1]}%;border-radius:6px;background:${t.chartBars[i]};"></div>
+                    <span style="font-size:11px;color:${t.muted};">${b[0]}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const filtered = getFilteredConcepts();
+      const active = getActiveConcept();
+      const isFav = state.favorites.has(active.id);
+
+      // Update top filter button styles
+      const styleBtn = (sel, val, attr) => {
+        document.querySelectorAll(sel).forEach(b => {
+          const on = b.dataset[attr] === val;
+          b.className = `${sel.slice(1)} px-2.5 py-1 rounded-md font-semibold cursor-pointer transition ${
+            on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }`;
+        });
+      };
+      styleBtn('.grp-btn', state.group, 'filterGroup');
+      styleBtn('.tone-btn', state.tone, 'filterTone');
+      styleBtn('.scr-btn', state.screen, 'screen');
+      styleBtn('.vp-btn', state.vp, 'vp');
+
+      // Render filtered concept strip
+      const strip = document.getElementById('concept-strip');
+      if (filtered.length === 0) {
+        strip.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] px-2">Bu filtreyle eşleşen tasarım yok — filtreyi temizleyin.</span>`;
+      } else {
+        strip.innerHTML = filtered.map(c => {
+          const on = c.id === active.id;
+          return `
+            <button data-concept="${c.id}" role="tab" aria-selected="${on}" class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs transition cursor-pointer ${
+              on ? 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--foreground)] font-bold' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--foreground)]/40 font-medium'
+            }">
+              <span class="font-mono-tech opacity-75">${c.code}</span>
+              <span class="text-[var(--foreground)]">${c.name}</span>
+              <span class="flex items-center gap-0.5">${c.swatches.slice(0, 3).map(h => `<i class="w-2.5 h-2.5 rounded-full border border-black/20" style="background:${h}"></i>`).join('')}</span>
+              ${state.favorites.has(c.id) ? `<span title="Favori">★</span>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render DNA bar
+      document.getElementById('dna-bar').innerHTML = `
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--foreground)]">${active.code}</span>
+            <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${active.groupLabel} · ${active.tone === 'dark' ? 'Koyu' : 'Açık'}</span>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${active.name} — ${active.tag}</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${active.desc}</p>
+          <p class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">En güçlü olduğu yer:</strong> ${active.bestFor}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          ${active.swatches.map(h => `
+            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono-tech text-[11px]">
+              <i class="w-3.5 h-3.5 rounded border border-black/15" style="background:${h}"></i>${h}
+            </span>
+          `).join('')}
+          <button data-fav="${active.id}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer ${isFav ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] text-[var(--foreground)]'}">
+            ${isFav ? '★ Favorilerde' : '☆ Favorile'}
+          </button>
+        </div>
+      `;
+
+      // Render Stage
+      const m = state.vp === 'mobile';
+      const stage = document.getElementById('stage-frame');
+      stage.style.maxWidth = m ? '390px' : '100%';
+      if (state.screen === 'vitrin') stage.innerHTML = renderVitrin(active, m);
+      else if (state.screen === 'app') stage.innerHTML = renderApp(active, m);
+      else if (state.screen === 'auth') stage.innerHTML = renderAuth(active, m);
+      else stage.innerHTML = renderAdmin(active, m);
+
+      const appInput = document.getElementById('stage-app-search');
+      if (appInput) {
+        appInput.addEventListener('input', (e) => { state.appSearch = e.target.value; renderAll(); });
+      }
+
+      // Render Matrix
+      document.getElementById('filter-count').textContent = `${filtered.length} / ${CONCEPTS.length} tasarım gösteriliyor`;
+      document.getElementById('matrix-body').innerHTML = filtered.map(c => {
+        const on = c.id === active.id;
+        return `
+          <tr data-concept="${c.id}" class="border-b border-[var(--border)] cursor-pointer transition ${on ? 'bg-[var(--primary)]/10' : 'hover:bg-[var(--background)]'}">
+            <td class="py-2.5 pr-3 font-bold text-[var(--foreground)] whitespace-nowrap">${c.code} · ${c.name}</td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)] whitespace-nowrap">${c.groupLabel}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-[var(--border)] text-[11px]">${c.tone === 'dark' ? 'Koyu' : 'Açık'}</span></td>
+            <td class="py-2.5 px-3"><div class="flex gap-1">${c.swatches.map(h => `<i class="w-4 h-4 rounded border border-black/15" style="background:${h}" title="${h}"></i>`).join('')}</div></td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${c.bestFor}</td>
+            <td class="py-2.5 pl-3 text-right whitespace-nowrap">
+              <button data-fav="${c.id}" class="px-2 py-1 rounded border border-[var(--border)] mr-1 cursor-pointer">${state.favorites.has(c.id) ? '★' : '☆'}</button>
+              <span class="inline-block px-2.5 py-1 rounded-md font-semibold ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border border-[var(--border)]'}">${on ? 'Aktif' : 'Aç'}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('design-search').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderAll();
+    });
+
+    function stepConcept(delta) {
+      const list = getFilteredConcepts();
+      if (!list.length) return;
+      const idx = list.findIndex(c => c.id === state.conceptId);
+      const next = list[(idx + delta + list.length) % list.length];
+      state.conceptId = next.id;
+      renderAll();
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => stepConcept(-1));
+    document.getElementById('next-btn').addEventListener('click', () => stepConcept(1));
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft') stepConcept(-1);
+      if (e.key === 'ArrowRight') stepConcept(1);
+    });
+
+    document.addEventListener('click', (e) => {
+      const fav = e.target.closest('[data-fav]');
+      if (fav) { e.stopPropagation(); const id = fav.dataset.fav; state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id); renderAll(); return; }
+
+      const grp = e.target.closest('[data-filter-group]');
+      if (grp) { state.group = grp.dataset.filterGroup; renderAll(); return; }
+
+      const tn = e.target.closest('[data-filter-tone]');
+      if (tn) { state.tone = tn.dataset.filterTone; renderAll(); return; }
+
+      const sc = e.target.closest('[data-screen]');
+      if (sc) { state.screen = sc.dataset.screen; renderAll(); return; }
+
+      const gt = e.target.closest('[data-goto]');
+      if (gt) { state.screen = gt.dataset.goto; renderAll(); return; }
+
+      const vp = e.target.closest('[data-vp]');
+      if (vp) { state.vp = vp.dataset.vp; renderAll(); return; }
+
+      const con = e.target.closest('[data-concept]');
+      if (con) { state.conceptId = con.dataset.concept; renderAll(); return; }
+
+      const jb = e.target.closest('[data-select-job]');
+      if (jb) { state.jobId = jb.dataset.selectJob; renderAll(); return; }
+
+      const sv = e.target.closest('[data-toggle-save]');
+      if (sv) { const id = sv.dataset.toggleSave; state.saved.has(id) ? state.saved.delete(id) : state.saved.add(id); renderAll(); return; }
+
+      const am = e.target.closest('[data-auth-mode]');
+      if (am) { state.authMode = am.dataset.authMode; renderAll(); return; }
+
+      const vr = e.target.closest('[data-verify]');
+      if (vr) {
+        const [vid, st] = vr.dataset.verify.split(':');
+        const row = state.verifications.find(x => x.id === vid);
+        if (row) row.status = st;
+        renderAll();
+        return;
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
