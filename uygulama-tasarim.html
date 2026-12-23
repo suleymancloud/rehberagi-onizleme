@@ -3,190 +3,92 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RehberAğı Uygulama (/uygulama) — 5 Yeni Ürün Tasarım Stüdyosu</title>
-<meta name="description" content="RehberAğı web ve mobil uygulaması için profesyonel turist rehberi ve seyahat acentesi iş akışlarına özel 5 etkileşimli ürün tasarımı." />
+<title>RehberAğı /uygulama — 5 Fonksiyonel Mimari &amp; İşlevsellik Stüdyosu</title>
+<meta name="description" content="RehberAğı web ve mobil uygulaması için yerleşim düzeni, navigasyon mimarisi ve yeni sektörel özellikleriyle ayrışan 5 etkileşimli ürün konsepti." />
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; min-height: 100%; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
   /* ==========================================================================
-     5 PRODUCT DESIGN SYSTEMS (Distinct Surfaces, Radii, Typography & Density)
+     SURFACE & CONTRAST TOKENS (Light Field vs Night Shift — Orthogonal to Layout!)
      ========================================================================== */
-  body[data-design="pusula"] {
-    --bg-canvas: #F4F3EE;
-    --bg-app: #F8F7F3;
+  body {
+    --bg-outer: #ECEAE4;
+    --bg-app: #F6F5F1;
     --bg-surface: #FFFFFF;
-    --bg-subtle: #EFEDE6;
-    --bg-selected: #FDF5F2;
-    --ink-1: #12161F;
-    --ink-2: #3E4552;
-    --ink-3: #6A7280;
-    --line: #E2DFD7;
-    --line-strong: #C9C5BA;
-    --brand: #D6471C;
-    --brand-ink: #FFFFFF;
-    --brand-soft: #FCECE7;
-    --secondary-btn: #162235;
-    --ok: #0E6F4F;
-    --ok-bg: #E7F5EF;
-    --warn: #9A5806;
-    --warn-bg: #FDF3E1;
+    --bg-subtle: #EEEDE8;
+    --bg-active: #FDF3EF;
+    --ink-1: #11161F;
+    --ink-2: #3B4250;
+    --ink-3: #68707E;
+    --line: #DFDDD5;
+    --line-strong: #C5C2B8;
+    --accent: #D4461B;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #FCEAE4;
+    --navy: #10253F;
+    --navy-ink: #F8FAFC;
+    --ok: #0D6E4E;
+    --ok-bg: #E6F4EE;
+    --warn: #9A5706;
+    --warn-bg: #FDF2DF;
     --danger: #B42318;
-    --danger-bg: #FEECEB;
-    --radius-lg: 12px;
-    --radius-md: 8px;
-    --radius-sm: 6px;
-    --font-head: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    --row-pad: 15px 16px;
-    --shadow-card: 0 1px 2px rgba(18, 22, 31, 0.04);
-  }
-
-  body[data-design="defter"] {
-    --bg-canvas: #EFEFEF;
-    --bg-app: #FAFAFA;
-    --bg-surface: #FFFFFF;
-    --bg-subtle: #F2F3F5;
-    --bg-selected: #EEF3F8;
-    --ink-1: #0A0D12;
-    --ink-2: #343B46;
-    --ink-3: #68707C;
-    --line: #DFE2E6;
-    --line-strong: #BFC5CE;
-    --brand: #0D2744;
-    --brand-ink: #FFFFFF;
-    --brand-soft: #E8EEF5;
-    --secondary-btn: #0A0D12;
-    --ok: #0B6B4D;
-    --ok-bg: #E8F4F0;
-    --warn: #8F5205;
-    --warn-bg: #FBF1E1;
-    --danger: #A61B1B;
-    --danger-bg: #FDECEC;
-    --radius-lg: 4px;
-    --radius-md: 3px;
-    --radius-sm: 2px;
-    --font-head: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, Arial, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, Arial, sans-serif;
-    --row-pad: 14px 14px;
-    --shadow-card: none;
-  }
-
-  body[data-design="bogazici"] {
-    --bg-canvas: #070A0E;
-    --bg-app: #0C1017;
-    --bg-surface: #131923;
-    --bg-subtle: #1A2230;
-    --bg-selected: #1E293B;
-    --ink-1: #F1F5F9;
-    --ink-2: #CBD5E1;
-    --ink-3: #8795A8;
-    --line: #232E3F;
-    --line-strong: #334155;
-    --brand: #E58E1A;
-    --brand-ink: #0B0F17;
-    --brand-soft: rgba(229, 142, 26, 0.16);
-    --secondary-btn: #F1F5F9;
-    --ok: #34D399;
-    --ok-bg: rgba(16, 185, 129, 0.14);
-    --warn: #FBBF24;
-    --warn-bg: rgba(245, 158, 11, 0.15);
-    --danger: #F87171;
-    --danger-bg: rgba(239, 68, 68, 0.15);
-    --radius-lg: 10px;
+    --danger-bg: #FDECEB;
+    --info: #1849A9;
+    --info-bg: #E9F0FE;
+    --radius-lg: 11px;
     --radius-md: 8px;
     --radius-sm: 5px;
-    --font-head: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    --row-pad: 15px 16px;
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
-  }
-
-  body[data-design="kapadokya"] {
-    --bg-canvas: #EAE3D5;
-    --bg-app: #F3EDE1;
-    --bg-surface: #FCF9F4;
-    --bg-subtle: #EAE2D3;
-    --bg-selected: #F5E8DF;
-    --ink-1: #1F1A16;
-    --ink-2: #4A4037;
-    --ink-3: #786B5E;
-    --line: #DFD5C5;
-    --line-strong: #C5B7A2;
-    --brand: #B54421;
-    --brand-ink: #FFFFFF;
-    --brand-soft: #F7E5DD;
-    --secondary-btn: #254B39;
-    --ok: #255E43;
-    --ok-bg: #E4EFE9;
-    --warn: #94560A;
-    --warn-bg: #F9EDD9;
-    --danger: #A8281E;
-    --danger-bg: #FBE9E7;
-    --radius-lg: 16px;
-    --radius-md: 12px;
-    --radius-sm: 8px;
-    --font-head: Georgia, "Iowan Old Style", "Times New Roman", serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-    --row-pad: 16px 18px;
-    --shadow-card: 0 2px 6px rgba(45, 32, 18, 0.05);
-  }
-
-  body[data-design="komuta"] {
-    --bg-canvas: #E9ECF1;
-    --bg-app: #F3F5F8;
-    --bg-surface: #FFFFFF;
-    --bg-subtle: #EAECEF;
-    --bg-selected: #EBF1FF;
-    --ink-1: #0F172A;
-    --ink-2: #334155;
-    --ink-3: #64748B;
-    --line: #DCE1E8;
-    --line-strong: #B9C2D0;
-    --brand: #1D4ED8;
-    --brand-ink: #FFFFFF;
-    --brand-soft: #E5EDFF;
-    --secondary-btn: #0F172A;
-    --ok: #047857;
-    --ok-bg: #E3F6EF;
-    --warn: #B45309;
-    --warn-bg: #FEF2DF;
-    --danger: #B91C1C;
-    --danger-bg: #FEEAE8;
-    --radius-lg: 6px;
-    --radius-md: 5px;
-    --radius-sm: 4px;
-    --font-head: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-    --row-pad: 11px 13px;
-    --shadow-card: none;
-  }
-
-  body {
-    background: var(--bg-canvas);
+    background: var(--bg-outer);
     color: var(--ink-1);
-    font-family: var(--font-body);
-    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    font-size: 13.5px;
     line-height: 1.45;
-    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  body[data-mode="dark"] {
+    --bg-outer: #070A0E;
+    --bg-app: #0D1219;
+    --bg-surface: #141B25;
+    --bg-subtle: #1B2432;
+    --bg-active: #1F2A3C;
+    --ink-1: #F1F5F9;
+    --ink-2: #CBD5E1;
+    --ink-3: #8695A8;
+    --line: #243042;
+    --line-strong: #35455D;
+    --accent: #E68A15;
+    --accent-ink: #0B0F17;
+    --accent-soft: rgba(230, 138, 21, 0.16);
+    --navy: #1E3A5F;
+    --navy-ink: #F8FAFC;
+    --ok: #34D399;
+    --ok-bg: rgba(16, 185, 129, 0.15);
+    --warn: #FBBF24;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --danger: #F87171;
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --info: #60A5FA;
+    --info-bg: rgba(59, 130, 246, 0.16);
   }
 
   .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+  button, input, select { font-family: inherit; }
 
   /* ==========================================================================
-     STUDIO TOP FILTER & CONTROL CHROME
+     STUDIO TOP CONTROL & ARCHITECTURE SWITCHER
      ========================================================================== */
-  .studio-header {
+  .studio-top {
     position: sticky;
     top: 0;
-    z-index: 60;
-    background: #11151C;
+    z-index: 70;
+    background: #0F141C;
     color: #F8FAFC;
-    border-bottom: 1px solid #262E3D;
+    border-bottom: 1px solid #252E3E;
     padding: 10px 16px;
   }
-  .studio-bar {
-    max-width: 1520px;
+  .studio-row {
+    max-width: 1560px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -194,27 +96,22 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .studio-brand {
+  .studio-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
+    gap: 9px;
     font-size: 13px;
-    letter-spacing: -0.01em;
+    font-weight: 700;
   }
-  .studio-brand-mark {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: #D6471C;
+  .studio-badge {
+    background: #D4461B;
     color: #FFF;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     font-weight: 800;
-    font-size: 12px;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
   }
-  .studio-controls {
+  .ctrl-wrap {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -222,475 +119,115 @@
     min-width: 0;
     max-width: 100%;
   }
-  .chip-group {
+  .seg-bar {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background: #1A202B;
+    gap: 3px;
+    background: #18202C;
+    border: 1px solid #2A3548;
     padding: 3px;
     border-radius: 8px;
-    border: 1px solid #2A3446;
     overflow-x: auto;
     max-width: 100%;
   }
-  .chip-btn {
+  .seg-btn {
     appearance: none;
     border: 0;
     background: transparent;
-    color: #A3B0C2;
-    font-family: inherit;
+    color: #A4B1C3;
     font-size: 12px;
     font-weight: 600;
     padding: 6px 10px;
     border-radius: 6px;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 120ms ease, color 120ms ease;
   }
-  .chip-btn:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
-  .chip-btn[aria-pressed="true"] {
-    background: #F8FAFC;
-    color: #0F172A;
-  }
-  .studio-subbar {
-    max-width: 1520px;
+  .seg-btn:hover { color: #FFF; background: rgba(255,255,255,0.06); }
+  .seg-btn[aria-pressed="true"] { background: #F8FAFC; color: #0F172A; font-weight: 700; }
+
+  .arch-explainer {
+    max-width: 1560px;
     margin: 8px auto 0;
     padding-top: 8px;
-    border-top: 1px solid #202736;
+    border-top: 1px solid #1E2736;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     font-size: 12px;
-    color: #94A3B8;
+    color: #9FB0C6;
   }
-  .design-spec-note strong { color: #F1F5F9; font-weight: 600; }
-  .kbd-hint {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  .arch-explainer strong { color: #FFFFFF; }
+  .new-pill {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.18);
+    color: #6EE7B7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
     font-size: 11px;
-    background: #1E2634;
-    border: 1px solid #2E3A4E;
-    color: #CBD5E1;
-    padding: 2px 6px;
+    font-weight: 700;
+    padding: 2px 7px;
     border-radius: 4px;
+    margin-right: 5px;
   }
 
   /* ==========================================================================
-     VIEWPORT STAGE (Desktop / Mobile 390x844 / Split Both)
+     STAGE GRID (Desktop Web 1440 + Mobile 390x844)
      ========================================================================== */
-  .stage-wrap {
-    max-width: 1520px;
-    margin: 18px auto 36px;
-    padding: 0 16px;
+  .stage-container {
+    max-width: 1560px;
+    margin: 16px auto 28px;
+    padding: 0 14px;
   }
   .stage-grid {
     display: grid;
-    gap: 22px;
+    gap: 20px;
     align-items: start;
   }
   .stage-grid > section { min-width: 0; }
-  .stage-grid[data-viewport="desktop"] { grid-template-columns: minmax(0, 1fr); }
-  .stage-grid[data-viewport="mobile"] { grid-template-columns: minmax(0, 414px); justify-content: center; }
-  .stage-grid[data-viewport="both"] { grid-template-columns: minmax(0, 1fr) 402px; }
-  @media (max-width: 1160px) {
-    .stage-grid[data-viewport="both"] { grid-template-columns: minmax(0, 1fr); }
+  .stage-grid[data-view="both"] { grid-template-columns: minmax(0, 1fr) 396px; }
+  .stage-grid[data-view="desktop"] { grid-template-columns: minmax(0, 1fr); }
+  .stage-grid[data-view="mobile"] { grid-template-columns: minmax(0, 404px); justify-content: center; }
+  @media (max-width: 1180px) {
+    .stage-grid[data-view="both"] { grid-template-columns: minmax(0, 1fr); }
   }
 
-  /* Desktop Application Frame */
-  .desktop-frame {
+  /* Desktop Web App Window */
+  .web-window {
     background: var(--bg-app);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-    min-height: 760px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    min-height: 770px;
     display: flex;
     flex-direction: column;
   }
-  .browser-bar {
-    height: 36px;
+  .web-chrome {
+    height: 34px;
     background: var(--bg-subtle);
     border-bottom: 1px solid var(--line);
+    padding: 0 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 14px;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-3);
   }
-  .browser-dots { display: flex; gap: 6px; }
-  .browser-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
-  .browser-url {
+  .chrome-dots { display: flex; gap: 5px; }
+  .chrome-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: block; }
+  .chrome-url {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     background: var(--bg-surface);
     border: 1px solid var(--line);
-    padding: 3px 12px;
-    border-radius: var(--radius-sm);
+    padding: 2px 10px;
+    border-radius: 4px;
     color: var(--ink-2);
   }
 
-  /* App Shell Layout */
-  .app-shell {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 224px minmax(0, 1fr);
-    min-height: 724px;
-  }
-  body[data-design="komuta"] .app-shell {
-    grid-template-columns: 196px minmax(0, 1fr);
-  }
-  @media (max-width: 820px) {
-    .app-shell { grid-template-columns: minmax(0, 1fr); }
-    .app-rail { display: none !important; }
-  }
-
-  /* Left Navigation Rail */
-  .app-rail {
-    background: var(--bg-surface);
-    border-right: 1px solid var(--line);
-    padding: 18px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  body[data-design="defter"] .app-rail { background: var(--bg-app); }
-
-  .rail-logo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 8px 16px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 14px;
-  }
-  .rail-logo-title {
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: -0.02em;
-    color: var(--ink-1);
-  }
-  .rail-role-tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: var(--radius-sm);
-    background: var(--brand-soft);
-    color: var(--brand);
-  }
-  .rail-section-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
-    padding: 8px 10px 6px;
-  }
-  .rail-nav { display: flex; flex-direction: column; gap: 3px; }
-  .rail-item {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--ink-2);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 9px 10px;
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    text-align: left;
-  }
-  .rail-item:hover { background: var(--bg-subtle); color: var(--ink-1); }
-  .rail-item[aria-current="page"] {
-    background: var(--bg-selected);
-    color: var(--ink-1);
-    font-weight: 700;
-  }
-  .rail-count {
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-subtle);
-    color: var(--ink-2);
-  }
-  .rail-user-box {
-    border-top: 1px solid var(--line);
-    padding: 12px 8px 2px;
-    font-size: 12px;
-  }
-  .rail-user-name { font-weight: 700; color: var(--ink-1); }
-  .rail-user-sub { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
-
-  /* Workspace Main & Master-Detail Split */
-  .app-workspace {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    background: var(--bg-app);
-  }
-  .workspace-topbar {
-    background: var(--bg-surface);
-    border-bottom: 1px solid var(--line);
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .workspace-title {
-    margin: 0;
-    font-family: var(--font-head);
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ink-1);
-  }
-  .workspace-sub {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-
-  .master-detail {
-    flex: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-    min-height: 0;
-  }
-  @media (max-width: 960px) {
-    .master-detail { grid-template-columns: minmax(0, 1fr); }
-  }
-  .pane-list {
-    padding: 16px 18px;
-    border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .pane-detail {
-    background: var(--bg-surface);
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  /* Filter Toolbar */
-  .filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .search-input {
-    flex: 1;
-    min-width: 170px;
-    height: 36px;
-    padding: 0 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line-strong);
-    background: var(--bg-surface);
-    color: var(--ink-1);
-    font-family: inherit;
-    font-size: 13px;
-  }
-  .search-input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
-  .pill-filter {
-    height: 34px;
-    padding: 0 11px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line);
-    background: var(--bg-surface);
-    color: var(--ink-2);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .pill-filter:hover { border-color: var(--line-strong); color: var(--ink-1); }
-  .pill-filter[aria-pressed="true"] {
-    background: var(--ink-1);
-    color: var(--bg-surface);
-    border-color: var(--ink-1);
-  }
-
-  /* Job / Guide Rows (Adapts between Card vs Swiss Ledger vs Compact Pro) */
-  .item-stack { display: flex; flex-direction: column; gap: 9px; }
-  body[data-design="defter"] .item-stack {
-    gap: 0;
-    border-top: 1px solid var(--line);
-    background: var(--bg-surface);
-  }
-  body[data-design="komuta"] .item-stack { gap: 4px; }
-
-  .job-row {
-    background: var(--bg-surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: var(--row-pad);
-    box-shadow: var(--shadow-card);
-    cursor: pointer;
-    transition: border-color 120ms ease, background-color 120ms ease;
-    text-align: left;
-    width: 100%;
-    color: inherit;
-    font-family: inherit;
-  }
-  body[data-design="defter"] .job-row {
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-  }
-  .job-row:hover { border-color: var(--line-strong); }
-  .job-row[data-selected="true"] {
-    background: var(--bg-selected);
-    border-color: var(--brand);
-  }
-  body[data-design="defter"] .job-row[data-selected="true"] {
-    border-bottom-color: var(--line);
-    box-shadow: inset 3px 0 0 var(--brand);
-  }
-
-  .job-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 5px;
-  }
-  .job-date-region {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--brand);
-    letter-spacing: 0.01em;
-  }
-  .job-fee-total {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink-1);
-    letter-spacing: -0.02em;
-  }
-  .job-title {
-    font-family: var(--font-head);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--ink-1);
-    margin: 0 0 4px;
-    letter-spacing: -0.01em;
-  }
-  .job-meta {
-    font-size: 12px;
-    color: var(--ink-2);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 9px;
-  }
-  .job-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-  }
-
-  /* Honest Status Tags (Color + Text, Never Ambiguous) */
-  .status-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-  }
-  .status-ok { background: var(--ok-bg); color: var(--ok); }
-  .status-warn { background: var(--warn-bg); color: var(--warn); }
-  .status-neutral { background: var(--bg-subtle); color: var(--ink-2); }
-  .status-urgent { background: var(--danger-bg); color: var(--danger); }
-
-  /* Buttons (Minimum 44px touch target on primary actions) */
-  .btn-primary {
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: var(--radius-md);
-    border: 0;
-    background: var(--brand);
-    color: var(--brand-ink);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-  .btn-primary:hover { filter: brightness(0.95); }
-  .btn-secondary {
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line-strong);
-    background: var(--bg-surface);
-    color: var(--ink-1);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .btn-secondary:hover { background: var(--bg-subtle); }
-
-  /* Detail Ledger Table */
-  .spec-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 13px;
-  }
-  .spec-table td {
-    padding: 9px 0;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-  .spec-table td:first-child {
-    color: var(--ink-3);
-    width: 38%;
-    padding-right: 10px;
-  }
-  .spec-table td:last-child {
-    color: var(--ink-1);
-    font-weight: 600;
-    text-align: right;
-  }
-
-  .fee-breakdown-box {
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 13px 15px;
-    margin: 10px 0;
-  }
-
-  /* ==========================================================================
-     PHONE SIMULATOR (390 x 844 Real Mobile Web Viewport)
-     ========================================================================== */
-  .phone-shell {
+  /* Phone Frame (390 x 844) */
+  .phone-frame {
     width: 100%;
     max-width: 390px;
     margin: 0 auto;
@@ -699,1105 +236,1364 @@
     border-radius: 34px;
     overflow: hidden;
     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    min-height: 790px;
+    max-height: 844px;
     display: flex;
     flex-direction: column;
-    min-height: 780px;
-    max-height: 844px;
   }
-  .phone-statusbar {
-    height: 30px;
-    padding: 0 18px;
+  .phone-status {
+    height: 28px;
+    padding: 0 16px;
     background: var(--bg-surface);
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 11px;
     font-weight: 700;
     color: var(--ink-2);
-    border-bottom: 1px solid var(--line);
   }
-  .phone-header {
-    padding: 12px 15px;
-    background: var(--bg-surface);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .phone-body {
+  .phone-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 12px 14px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .phone-tabbar {
-    height: 58px;
+  .phone-bottom-nav {
+    min-height: 58px;
     background: var(--bg-surface);
     border-top: 1px solid var(--line);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
     padding: 4px 6px;
   }
-  .phone-tab {
+  .p-nav-btn {
     appearance: none;
     border: 0;
     background: transparent;
     color: var(--ink-3);
-    font-family: inherit;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
+    padding: 4px 2px;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 2px;
-    cursor: pointer;
+  }
+  .p-nav-btn[data-active="true"] { color: var(--accent); font-weight: 700; }
+  .p-nav-qr {
+    background: var(--navy);
+    color: var(--navy-ink);
+    border-radius: 999px;
+    padding: 7px 6px;
+    font-weight: 800;
+    font-size: 10.5px;
+  }
+
+  /* ==========================================================================
+     SHARED FUNCTIONAL PRIMITIVES
+     ========================================================================== */
+  .card-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+  }
+  .card-box[data-selected="true"] {
+    border-color: var(--accent);
+    background: var(--bg-active);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2.5px 7px;
     border-radius: var(--radius-sm);
   }
-  .phone-tab[aria-selected="true"] {
-    color: var(--brand);
+  .tag-ok { background: var(--ok-bg); color: var(--ok); }
+  .tag-warn { background: var(--warn-bg); color: var(--warn); }
+  .tag-danger { background: var(--danger-bg); color: var(--danger); }
+  .tag-info { background: var(--info-bg); color: var(--info); }
+  .tag-neutral { background: var(--bg-subtle); color: var(--ink-2); }
+
+  .btn-main {
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: var(--radius-md);
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 12.5px;
     font-weight: 700;
-  }
-
-  /* Calendar Matrix & Auth Views */
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
-    margin-top: 8px;
   }
-  .cal-cell {
-    min-height: 56px;
-    padding: 6px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line);
-    background: var(--bg-surface);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: left;
-    font-family: inherit;
-    color: var(--ink-1);
-  }
-  .cal-cell[data-state="available"] { background: var(--ok-bg); border-color: var(--ok); }
-  .cal-cell[data-state="busy"] { background: var(--danger-bg); border-color: var(--danger); }
-  .cal-cell[data-state="hold"] { background: var(--warn-bg); border-color: var(--warn); }
-
-  .funnel-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .funnel-step {
-    padding: 10px 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line);
-    background: var(--bg-surface);
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    color: inherit;
-  }
-  .funnel-step[aria-pressed="true"] {
-    border-color: var(--brand);
-    background: var(--bg-selected);
-  }
-
-  .oauth-btn {
-    width: 100%;
-    min-height: 46px;
+  .btn-main:hover { filter: brightness(0.95); }
+  .btn-alt {
+    min-height: 40px;
+    padding: 0 12px;
     border-radius: var(--radius-md);
     border: 1px solid var(--line-strong);
     background: var(--bg-surface);
     color: var(--ink-1);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 6px;
+  }
+  .btn-alt:hover { background: var(--bg-subtle); }
+  .btn-mini {
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-surface);
+    color: var(--ink-1);
+    font-size: 11.5px;
+    font-weight: 600;
     cursor: pointer;
   }
-  .oauth-btn:hover { background: var(--bg-subtle); }
-  .otp-boxes {
+  .btn-mini[aria-pressed="true"] {
+    background: var(--ink-1);
+    color: var(--bg-surface);
+    border-color: var(--ink-1);
+  }
+
+  /* Active Tour / QR Field Cockpit Banner (Arch 1) */
+  .cockpit-bar {
+    background: var(--navy);
+    color: var(--navy-ink);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .cockpit-drawer {
+    background: var(--bg-surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 14px 18px;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 0.8fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .phone-frame .cockpit-drawer {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+  @media (max-width: 900px) {
+    .cockpit-drawer { grid-template-columns: 1fr; }
+  }
+
+  /* Architecture 1: 3-Column Rail + Feed + Calculator/Counter-Offer Split */
+  .arch1-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1.1fr) minmax(330px, 0.9fr);
+    min-height: 690px;
+  }
+  @media (max-width: 960px) { .arch1-grid { grid-template-columns: 1fr; } }
+
+  /* Architecture 2: Top Navigation + Interactive Map Radar Left + Regional Feed Right */
+  .arch2-top {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .arch2-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(340px, 1.05fr) minmax(320px, 0.95fr);
+    min-height: 690px;
+  }
+  @media (max-width: 960px) { .arch2-split { grid-template-columns: 1fr; } }
+  .region-tile {
+    cursor: pointer;
+    transition: opacity 120ms ease, stroke-width 120ms ease;
+  }
+  .region-tile:hover { opacity: 0.88; }
+
+  /* Architecture 3: Agency Kanban Board + Emergency Backup Pool + Guide Compare */
+  .kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(210px, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .phone-frame .kanban-grid { padding: 4px 0 8px; }
+  .kanban-col {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .compare-table th, .compare-table td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .compare-table th { background: var(--bg-subtle); font-weight: 700; }
+
+  /* Architecture 4: 3-Pane Unified Deal Room (Threads + Action Chat + Contract/Privacy) */
+  .arch4-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1.15fr) 310px;
+    min-height: 720px;
+  }
+  @media (max-width: 980px) { .arch4-grid { grid-template-columns: 1fr; } }
+  .msg-bubble {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+  }
+  .msg-action-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+
+  /* Architecture 5: Calendar Gap-Filler Strip + Season Finance & Tool Hub */
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(84px, 1fr));
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .day-pill {
+    padding: 10px 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-1);
+  }
+  .day-pill[data-gap="true"] { border-style: dashed; border-color: var(--accent); }
+  .day-pill[data-selected="true"] { background: var(--bg-active); border: 2px solid var(--accent); }
+
+  /* Feature Merger Basket Footer */
+  .merger-bar {
+    max-width: 1560px;
+    margin: 0 auto 36px;
+    padding: 0 14px;
+  }
+  .merger-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+  }
+  .module-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
     gap: 8px;
     margin: 12px 0;
   }
-  .otp-digit {
-    height: 50px;
-    text-align: center;
-    font-size: 20px;
-    font-weight: 800;
+  .mod-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    border: 1px solid var(--line-strong);
-    background: var(--bg-surface);
-    color: var(--ink-1);
+    background: var(--bg-app);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
   }
 
-  .toast-banner {
+  .toast {
     position: fixed;
     bottom: 18px;
     right: 18px;
-    z-index: 90;
-    background: #11161F;
+    z-index: 99;
+    background: #101622;
     color: #F8FAFC;
     padding: 11px 16px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
     display: none;
   }
-  .toast-banner[data-open="true"] { display: block; }
+  .toast[data-open="true"] { display: block; }
 </style>
 </head>
-<body data-design="pusula">
+<body data-mode="light">
 
 <!-- ======================================================================
-     TOP STUDIO FILTER & ARCHITECTURE BAR
+     TOP ARCHITECTURE & FUNCTIONAL CONCEPT SWITCHER
      ====================================================================== -->
-<header class="studio-header" aria-label="Uygulama Tasarım Stüdyosu Kontrolleri">
-  <div class="studio-bar">
-    <div class="studio-brand">
-      <span class="studio-brand-mark">RA</span>
-      <span>RehberAğı <strong>/uygulama</strong> · Yeni Ürün Tasarım Stüdyosu</span>
+<header class="studio-top">
+  <div class="studio-row">
+    <div class="studio-title">
+      <span class="studio-badge">MİMARİ v2</span>
+      <span>RehberAğı <strong>/uygulama</strong> · 5 Farklı Yerleşim &amp; İşlevsellik Mimarisi</span>
     </div>
 
-    <div class="studio-controls">
-      <!-- 5 Product Design Systems -->
-      <div class="chip-group" role="group" aria-label="Tasarım Sistemi Seç">
-        <button type="button" class="chip-btn" data-set-design="pusula" aria-pressed="true">01 · Pusula Saha (Önerilen)</button>
-        <button type="button" class="chip-btn" data-set-design="defter" aria-pressed="false">02 · Kıyı Defteri</button>
-        <button type="button" class="chip-btn" data-set-design="bogazici" aria-pressed="false">03 · Boğaziçi Gece</button>
-        <button type="button" class="chip-btn" data-set-design="kapadokya" aria-pressed="false">04 · Kapadokya Dokunsal</button>
-        <button type="button" class="chip-btn" data-set-design="komuta" aria-pressed="false">05 · Komuta Pro</button>
+    <div class="ctrl-wrap">
+      <div class="seg-bar" role="group" aria-label="Fonksiyonel Mimari Seç">
+        <button type="button" class="seg-btn" data-arch="cockpit" aria-pressed="true">01 · Saha Kokpiti &amp; Pazarlık</button>
+        <button type="button" class="seg-btn" data-arch="radar" aria-pressed="false">02 · Harita &amp; Saha Radarı</button>
+        <button type="button" class="seg-btn" data-arch="kanban" aria-pressed="false">03 · Acente Kanban &amp; Acil Yedek</button>
+        <button type="button" class="seg-btn" data-arch="dealroom" aria-pressed="false">04 · Birleşik Sözleşme Odası</button>
+        <button type="button" class="seg-btn" data-arch="season" aria-pressed="false">05 · Boş Gün Dolduran Ajanda</button>
       </div>
 
-      <!-- 4 Real Application Flows -->
-      <div class="chip-group" role="group" aria-label="Uygulama Ekranı Seç">
-        <button type="button" class="chip-btn" data-set-screen="discover" aria-pressed="true">Rehber · Keşfet &amp; Detay</button>
-        <button type="button" class="chip-btn" data-set-screen="calendar" aria-pressed="false">Takvim &amp; QR Sözleşme</button>
-        <button type="button" class="chip-btn" data-set-screen="agency" aria-pressed="false">Acente · Operasyon</button>
-        <button type="button" class="chip-btn" data-set-screen="auth" aria-pressed="false">Giriş · OTP &amp; OAuth</button>
+      <div class="seg-bar" role="group" aria-label="Ekran Modu">
+        <button type="button" class="seg-btn" data-view="both" aria-pressed="true">Web + Mobil</button>
+        <button type="button" class="seg-btn" data-view="desktop" aria-pressed="false">Sadece Web</button>
+        <button type="button" class="seg-btn" data-view="mobile" aria-pressed="false">Sadece Mobil</button>
       </div>
 
-      <!-- Viewport Mode -->
-      <div class="chip-group" role="group" aria-label="Cihaz Boyutu">
-        <button type="button" class="chip-btn" data-set-viewport="both" aria-pressed="true">Yan Yana</button>
-        <button type="button" class="chip-btn" data-set-viewport="desktop" aria-pressed="false">Masaüstü (1440)</button>
-        <button type="button" class="chip-btn" data-set-viewport="mobile" aria-pressed="false">Mobil (390×844)</button>
+      <div class="seg-bar" role="group" aria-label="Işık Modu">
+        <button type="button" class="seg-btn" data-mode-btn="light" aria-pressed="true">Gündüz</button>
+        <button type="button" class="seg-btn" data-mode-btn="dark" aria-pressed="false">Gece Saha</button>
       </div>
     </div>
   </div>
 
-  <div class="studio-subbar">
-    <div id="designSpecText" class="design-spec-note">
-      <strong>01 · Pusula Saha:</strong> Mineral taş zemin (#F8F7F3), tek vurgu Kor Kiremit (#D6471C), Master–Detail çift bölme, sıfır iç içe kart, 2 saniyede toplam kazanç + takvim uygunluğu.
-    </div>
-    <div>
-      Klavye: <span class="kbd-hint">1-5</span> Tasarım · <span class="kbd-hint">J/K</span> İlan Gez · <span class="kbd-hint">S</span> Kaydet · <span class="kbd-hint">B</span> Başvur
-    </div>
-  </div>
+  <div id="archExplain" class="arch-explainer"></div>
 </header>
 
-<!-- ======================================================================
-     MAIN STAGE (Renders Desktop Web App + 390x844 Mobile Web Synchronously)
-     ====================================================================== -->
-<main class="stage-wrap">
-  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">RehberAğı Web ve Mobil Uygulama Tasarım Stüdyosu</h1>
-  <div id="stageGrid" class="stage-grid" data-viewport="both">
-    <section id="desktopMount" aria-label="Masaüstü Web Uygulaması Önizlemesi"></section>
-    <section id="mobileMount" aria-label="Mobil Web 390x844 Önizlemesi"></section>
+<main class="stage-container">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">RehberAğı Uygulama Fonksiyonel Tasarım Stüdyosu</h1>
+  <div id="stageGrid" class="stage-grid" data-view="both">
+    <section id="webMount" aria-label="Masaüstü Web Uygulaması"></section>
+    <section id="phoneMount" aria-label="Mobil Uygulama 390x844"></section>
   </div>
 </main>
 
-<div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+<!-- ======================================================================
+     MODULAR FEATURE COMBINER (Let user mix & match layouts and new features)
+     ====================================================================== -->
+<section class="merger-bar" aria-label="Canlı Uygulamaya Eklenecek Özellik Seçici">
+  <div class="merger-box">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <strong style="font-size:15px;">Canlı <code>/uygulama</code> İçin Mimari &amp; Yeni Özellik Paketi Oluştur</strong>
+        <div style="font-size:12px;color:var(--ink-3);">Beğendiğin yerleşim modelini ve yeni işlevleri işaretle; seçtiğin kombinasyonu doğrudan gerçek Expo kod tabanına uygulayalım.</div>
+      </div>
+      <button type="button" class="btn-main" id="copyPlanBtn">Seçili Mimari Paketini Özetle</button>
+    </div>
+    <div class="module-checks" id="moduleChecks"></div>
+    <div id="planOutput" style="font-size:12.5px;color:var(--ok);font-weight:700;"></div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
-  const DESIGN_SPECS = {
-    pusula: {
-      name: "01 · Pusula Saha (Önerilen)",
-      desc: "Mineral taş zemin (#F8F7F3), tek vurgu Kor Kiremit (#D6471C), Master–Detail çift bölme, sıfır iç içe kart, 2 saniyede toplam kazanç + takvim uygunluğu."
+  const ARCH_META = {
+    cockpit: {
+      title: "Mimari 01 · Saha Kokpiti + Net Kazanç & Karşı Teklif Masası",
+      diff: "Profil içine gömülü QR Denetim/Görevler en üste taşındı; boş dönüşü önleyen Zincir Tur eşleşmesi ve TUREB taban korumalı Canlı Karşı Teklif + Net Hakediş hesaplayıcı eklendi."
     },
-    defter: {
-      name: "02 · Kıyı Defteri (Swiss Ledger)",
-      desc: "Kart kutuları kaldırıldı; ince cetvel satırları (hairline ledger), buz beyazı (#FAFAFA), Deniz Laciverti (#0D2744) aksiyon ve muhasebe netliğinde rakam kolonları."
+    radar: {
+      title: "Mimari 02 · Coğrafi Bölge Haritası + Canlı Saha İstihbaratı & Mola Ağı",
+      diff: "Sol menü kalktı; Türkiye 7 Bölge interaktif yoğunluk haritası, rehberden rehbere canlı müze kuyruk/yol uyarıları ve Rehber Dostu Mola Noktaları tek ekranda birleşti."
     },
-    bogazici: {
-      name: "03 · Boğaziçi Gece Vardiyası",
-      desc: "Sabah 05:00 transfer ve gece tur otobüsü için gerçek katmanlı arduvaz (#0C1017 → #131923), sıfır mor/neon, göz yormayan Kehribar (#E58E1A) odak."
+    kanban: {
+      title: "Mimari 03 · Acente Kanban Tahtası + 06:00 Acil Yedek Havuzu & Rehber Kıyaslama",
+      diff: "Alt alta liste yerine 4 aşamalı sürükle-ilerlet operasyon tahtası, hastalık/iptal anı için '2 Saatte Acil Çıkışa Hazırım' yedek rehber radarı ve yan yana 3 rehber kıyaslama tablosu."
     },
-    kapadokya: {
-      name: "04 · Kapadokya Dokunsal",
-      desc: "Doğal traverten/keten yüzey (#F3EDE1), editoryal serif başlıklar, pişmiş toprak (#B54421) ve zeytin yeşili (#255E43), geniş 48px ergonomik hedefler."
+    dealroom: {
+      title: "Mimari 04 · Birleşik İş & Sözleşme Odası (Teklif + Mesaj + Plaka + 6326 İmza Tek Akışta)",
+      diff: "Teklifler, Mesajlar ve Sözleşmeler sekmeleri birleştirildi; sohbet içinde gömülü ücret revizyonu, otobüs plakası/kaptan paylaşımı, gizlilik kilidi açılışı ve çift taraflı sözleşme onayı."
     },
-    komuta: {
-      name: "05 · Komuta Masası Pro",
-      desc: "Yoğun sezon acente ve aktif rehberler için yüksek veri yoğunluklu ızgara, Kobalt (#1D4ED8) vurgu ve klavye kısayollu hızlı operasyon akışı."
+    season: {
+      title: "Mimari 05 · 'Boş Günlerimi Doldur' Akıllı Ajanda + Sezon Finans & Araç Üssü",
+      diff: "Açılış ekranı düz ilan listesi yerine 7/14 günlük etkileşimli takvim şeridi oldu; boş güne dokununca sadece o aralığa sıfır çakışmayla oturan turlar ve aylık tahsilat/vize durumu gelir."
     }
   };
+
+  const MODULES = [
+    { id: "m_cockpit", label: "Üst 'Aktif Tur & 6326 QR Saha Denetim' Hızlı Kokpit Çekmecesi (Mobilde orta [QR Saha] tuşu)", checked: true },
+    { id: "m_counter", label: "İlan Detayında Net Ele Geçen (Stopaj/SMM) Hesabı + TUREB Korumalı Karşı Teklif Sürgüsü", checked: true },
+    { id: "m_chain", label: "Boş Dönüş Önleyici 'Zincir Tur' Akıllı Önerisi (Önceki turun bittiği ilde başlayan işler)", checked: true },
+    { id: "m_map", label: "Etkileşimli Türkiye 7 Bölge Haritası + Canlı Müze Kuyruk / Yol Saha İstihbaratı", checked: true },
+    { id: "m_emergency", label: "Acente & Rehber 'Bugün 2 Saatte Acil Çıkışa Hazırım' Son Dakika Yedek Havuzu", checked: true },
+    { id: "m_dealroom", label: "Birleşik Eşleşme Odası (Mesaj + Karşı Teklif + Otobüs Plaka/Kaptan + Dijital Sözleşme tek ekranda)", checked: true },
+    { id: "m_gapfill", label: "Takvimde 'Boş Günlerimi Doldur' Tek Tık Çakışmasız İlan Süzgeci & Aylık Hakediş Takibi", checked: true }
+  ];
 
   const JOBS = [
     {
       id: "RA-841",
-      title: "Kapadokya Kültür, Vadi & Yeraltı Şehri Turu",
+      title: "Kapadokya Kültür, Vadi & Yeraltı Şehri Rotası",
       region: "İç Anadolu",
-      cities: "Nevşehir · Ürgüp · Göreme",
-      dates: "24–26 Ara 2026",
-      daysText: "3 gün",
-      unitCount: 3,
-      unitLabel: "gün",
-      unitFee: 7600,
-      totalFee: 22800,
-      floorNote: "TUREB 2026 taban tarifesinin +%14 üzerinde",
-      floorTone: "ok",
-      meeting: "Kayseri Erkilet Havalimanı İç Hatlar · 08:30",
-      langs: ["İngilizce", "Japonca"],
+      city: "Nevşehir · Ürgüp",
+      dates: "24–26 Ara",
+      gapKey: "24-26",
+      units: 3,
+      unitName: "gün",
+      floorUnit: 6650,
+      offerUnit: 7600,
       agency: "Anadolu Miras Turizm",
-      tursab: "TÜRSAB A-4819 · Belge Teyitli",
-      rating: "4,9 (38 değerlendirme)",
-      calStatus: "2/3 gün müsait · 25 Ara teyit gerekli",
+      tursab: "TÜRSAB A-4819 · Teyitli",
+      langs: "İngilizce, Japonca",
+      cal: "2/3 gün müsait · 25 Ara teyit gerekli",
       calTone: "warn",
-      eligNote: "Dil ve bölge yetkin tam · 25 Ara takvim beyanı eksik",
-      included: "Konaklama (2 gece butik otel), müze geçiş operasyonu, araç içi mikrofon",
-      urgent: false
+      chainHint: "23 Ara Kayseri bitişli turunla zincirlenebilir (0 km boş dönüş)",
+      meeting: "Kayseri Havalimanı İç Hatlar · 08:30",
+      perks: "2 gece konaklama + müze operasyonu + mikrofon"
     },
     {
       id: "RA-842",
-      title: "Efes Antik Kenti & Şirince Kruvaziyer Özel Günübirlik",
+      title: "Efes Antik Kenti & Şirince Kruvaziyer Özel Program",
       region: "Ege",
-      cities: "İzmir · Selçuk · Kuşadası",
-      dates: "28 Ara 2026",
-      daysText: "2 sefer",
-      unitCount: 2,
-      unitLabel: "sefer",
-      unitFee: 3400,
-      totalFee: 6800,
-      floorNote: "TUREB 2026 taban tarifesine tam uyumlu",
-      floorTone: "ok",
-      meeting: "Kuşadası Ege Port Yolcu Salonu Kapı B · 07:45",
-      langs: ["İngilizce"],
-      agency: "Kıyı Ege Seyahat Acentesi",
-      tursab: "TÜRSAB A-2194 · Belge Teyitli",
-      rating: "4,8 (64 değerlendirme)",
-      calStatus: "Tam gün müsait (beyanlı)",
+      city: "İzmir · Kuşadası",
+      dates: "28 Ara",
+      gapKey: "28",
+      units: 2,
+      unitName: "sefer",
+      floorUnit: 3400,
+      offerUnit: 3400,
+      agency: "Kıyı Ege Seyahat",
+      tursab: "TÜRSAB A-2194 · Teyitli",
+      langs: "İngilizce",
+      cal: "Tam gün müsait (beyanlı)",
       calTone: "ok",
-      eligNote: "Ege bölgesi ve İngilizce yetkin tam · Takvim çakışması yok",
-      included: "Liman giriş kartı, öğle yemeği, kulaklık sistemi (Whisper)",
-      urgent: true
-    },
-    {
-      id: "RA-845",
-      title: "Tarihi Yarımada & Boğaziçi Kurumsal Konuk Programı",
-      region: "Marmara",
-      cities: "İstanbul (Fatih · Beyoğlu)",
-      dates: "02–31 Oca 2027",
-      daysText: "1 ay",
-      unitCount: 1,
-      unitLabel: "ay",
-      unitFee: 62000,
-      totalFee: 62000,
-      floorNote: "Aylık kurumsal paket · Taban koruma onaylı",
-      floorTone: "ok",
-      meeting: "Karaköy Galataport Saat Kulesi Önü · 09:00",
-      langs: ["İngilizce", "Almanca"],
-      agency: "Boğaziçi Kongre & Turizm",
-      tursab: "TÜRSAB A-1072 · Belge Teyitli",
-      rating: "5,0 (19 değerlendirme)",
-      calStatus: "Almanca yetkisi gerekli",
-      calTone: "neutral",
-      eligNote: "Bilgi: Profilinde Almanca dil teyidi bulunmuyor",
-      included: "VIP Mercedes Vito tahsisi, öğle yemekleri, kurumsal fatura mahsubu",
-      urgent: false
+      chainHint: null,
+      meeting: "Kuşadası Ege Port Yolcu Kapısı B · 07:45",
+      perks: "Liman kartı + öğle yemeği + Whisper kulaklık"
     },
     {
       id: "RA-849",
-      title: "Likya Antik Kentleri: Perge, Aspendos & Side Rotası",
+      title: "Perge, Aspendos & Side Arkeoloji Turu",
       region: "Akdeniz",
-      cities: "Antalya · Manavgat",
-      dates: "29–30 Ara 2026",
-      daysText: "2 gün",
-      unitCount: 2,
-      unitLabel: "gün",
-      unitFee: 7200,
-      totalFee: 14400,
-      floorNote: "TUREB 2026 taban tarifesinin +%8 üzerinde",
-      floorTone: "ok",
-      meeting: "Antalya Kaleiçi Üçkapılar Girişi · 08:15",
-      langs: ["İngilizce"],
+      city: "Antalya · Manavgat",
+      dates: "29–30 Ara",
+      gapKey: "29-30",
+      units: 2,
+      unitName: "gün",
+      floorUnit: 6650,
+      offerUnit: 7400,
       agency: "Toros Kültür Rotaları",
-      tursab: "TÜRSAB A-6310 · Belge Teyitli",
-      rating: "4,7 (27 değerlendirme)",
-      calStatus: "2/2 gün müsait (beyanlı)",
+      tursab: "TÜRSAB A-6310 · Teyitli",
+      langs: "İngilizce",
+      cal: "2/2 gün müsait (beyanlı)",
       calTone: "ok",
-      eligNote: "Ülkesel ruhsatname ve dil yetkin uyumlu",
-      included: "1 gece yarım pansiyon konaklama, öğle yemekleri",
-      urgent: false
+      chainHint: "Kuşadası dönüşü Antalya bağlantısına uygun",
+      meeting: "Antalya Kaleiçi Üçkapılar · 08:15",
+      perks: "1 gece yarım pansiyon otel + yemekler"
+    },
+    {
+      id: "RA-852",
+      title: "Tarihi Yarımada & Boğaziçi VIP Konuk Ağırlama",
+      region: "Marmara",
+      city: "İstanbul",
+      dates: "24–25 Ara",
+      gapKey: "24-26",
+      units: 2,
+      unitName: "gün",
+      floorUnit: 6650,
+      offerUnit: 8200,
+      agency: "Boğaziçi Kongre",
+      tursab: "TÜRSAB A-1072 · Teyitli",
+      langs: "İngilizce, Almanca",
+      cal: "Almanca dil yetkisi gerekli",
+      calTone: "neutral",
+      chainHint: null,
+      meeting: "Galataport Saat Kulesi · 09:00",
+      perks: "VIP Mercedes Vito + kurumsal fatura"
     }
   ];
 
-  const GUIDES = [
-    {
-      id: "G-101",
-      name: "Deniz Karahan",
-      role: "Profesyonel Turist Rehberi · Ülkesel",
-      regNo: "TUREB Sicil Teyitli · #0148xx",
-      verified: true,
-      langs: ["İngilizce", "Japonca"],
-      regions: "İç Anadolu, Marmara, Ege",
-      cal: "24–26 Ara: 3/3 gün müsait",
-      calTone: "ok",
-      score: "4,9 (52 tur)",
-      contact: "Eşleşme onayı sonrası açılır"
-    },
-    {
-      id: "G-102",
-      name: "Mertcan Aydın",
-      role: "Profesyonel Turist Rehberi · Bölgesel (Ege)",
-      regNo: "TUREB Sicil Teyitli · #0192xx",
-      verified: true,
-      langs: ["İngilizce", "Almanca"],
-      regions: "Ege, Akdeniz",
-      cal: "24–26 Ara: 2/3 gün müsait · 26 Ara opsiyonlu",
-      calTone: "warn",
-      score: "4,8 (31 tur)",
-      contact: "Eşleşme onayı sonrası açılır"
-    },
-    {
-      id: "G-103",
-      name: "Selin Özdemir",
-      role: "Profesyonel Turist Rehberi Aday Kaydı",
-      regNo: "Belge incelemede — henüz doğrulanmış sayılmaz",
-      verified: false,
-      langs: ["İngilizce", "Fransızca"],
-      regions: "Marmara",
-      cal: "Takvim beyanı verilmedi",
-      calTone: "neutral",
-      score: "Yeni kayıt",
-      contact: "Belge onayı bekleniyor"
-    }
+  const REGIONS_DATA = [
+    { key: "Marmara", x: 18, y: 26, w: 172, h: 66, jobs: 14, avg: "7.950 TL/gün", alert: "Topkapı Sarayı gişe beklemesi ~35 dk" },
+    { key: "Ege", x: 18, y: 106, w: 172, h: 72, jobs: 11, avg: "7.200 TL/gün", alert: "Efes Üst Kapı grup girişi açık, rüzgar hafif" },
+    { key: "Karadeniz", x: 204, y: 22, w: 206, h: 62, jobs: 4, avg: "7.100 TL/gün", alert: "Sümela bağlantı yolu servis araçlarına açık" },
+    { key: "İç Anadolu", x: 204, y: 96, w: 182, h: 78, jobs: 9, avg: "7.650 TL/gün", alert: "Göreme sabah balon uçuşları onaylandı" },
+    { key: "Akdeniz", x: 180, y: 186, w: 192, h: 62, jobs: 8, avg: "7.350 TL/gün", alert: "Aspendos tiyatro sahne alanı ziyarete açık" },
+    { key: "Güneydoğu", x: 396, y: 146, w: 168, h: 76, jobs: 6, avg: "7.500 TL/gün", alert: "Göbeklitepe çatılı yürüyüş parkuru normal" }
+  ];
+
+  const FIELD_NOTES = [
+    { id: "FN1", region: "Marmara", cat: "Müze Kuyruğu", text: "Ayasofya üst galeri yabancı konuk gişesi 25 dk sürüyor, QR bilet önceden kesilmeli.", author: "Burak T. (Profesyonel Turist Rehberi)", mins: "14 dk önce", votes: 19 },
+    { id: "FN2", region: "İç Anadolu", cat: "Hava & Yol", text: "Derinkuyu Yeraltı Şehri otopark girişinde belediye çalışması var, B kapısından yanaşın.", author: "Elif S. (Profesyonel Turist Rehberi)", mins: "32 dk önce", votes: 14 },
+    { id: "FN3", region: "Ege", cat: "Rehber Dostu Mola", text: "Selçuk Zeytinlik Avlu: Rehber masası, hızlı grup servisi ve temiz WC teyitli.", author: "Deniz K. (Profesyonel Turist Rehberi)", mins: "1 sa önce", votes: 27 }
   ];
 
   const state = {
-    design: "pusula",
-    screen: "discover",
-    viewport: "both",
-    region: "Tümü",
-    savedOnly: false,
-    query: "",
+    arch: "cockpit",
+    view: "both",
+    mode: "light",
+    cockpitOpen: false,
     selectedJobId: "RA-841",
-    savedIds: new Set(["RA-842"]),
-    appliedIds: new Set(),
-    offeredGuideIds: new Set(),
-    funnel: "all",
-    guideLang: "Tümü",
-    authMode: "login",
-    otpSent: false,
-    mobileDetailOpen: false,
-    calDays: [
-      { d: 22, label: "22 Sal", st: "available" },
-      { d: 23, label: "23 Çar", st: "available" },
-      { d: 24, label: "24 Per", st: "available" },
-      { d: 25, label: "25 Cum", st: "none" },
-      { d: 26, label: "26 Cmt", st: "available" },
-      { d: 27, label: "27 Paz", st: "busy" },
-      { d: 28, label: "28 Pzt", st: "hold" }
-    ]
+    counterDelta: 0,
+    taxMode: "smm", // smm (%20 stopaj) vs invoice
+    chainOnly: false,
+    appliedJobs: new Set(),
+    // Arch 2
+    activeRegion: "İç Anadolu",
+    mobileMapView: "map",
+    upvotedNotes: new Set(),
+    customNotes: [],
+    // Arch 3
+    emergencyOnly: false,
+    guideReadyEmergency: true,
+    comparedGuides: new Set(["G1", "G2"]),
+    kanbanStages: {
+      K1: { title: "Kapadokya 3 Gün (24 Ara)", sub: "4 Başvuru · 22.800 TL", col: "open" },
+      K2: { title: "Efes Kruvaziyer (28 Ara)", sub: "Deniz K. karşı teklif: 7.200 TL", col: "negotiate" },
+      K3: { title: "Galataport VIP (25 Ara)", sub: "Sözleşme imzada · Plaka girilecek", col: "contract" },
+      K4: { title: "Göbeklitepe Arkeoloji", sub: "Sahada aktif · 34 TUR 482", col: "live" }
+    },
+    // Arch 4
+    activeDeal: "D1",
+    contractSignedByMe: false,
+    plateShared: "34 TUR 482 · Kaptan Ahmet Y. (0532 xxx xx 19)",
+    // Arch 5
+    selectedGap: "24-26",
+    calcDays: 3,
+    calcRate: 7600
   };
 
-  function formatTL(n) {
-    return n.toLocaleString("tr-TR") + " TL";
-  }
+  function tl(n) { return Math.round(n).toLocaleString("tr-TR") + " TL"; }
 
-  function showToast(msg) {
-    const el = document.getElementById("toastBanner");
-    el.textContent = msg;
-    el.setAttribute("data-open", "true");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.removeAttribute("data-open"), 2600);
-  }
-
-  function filteredJobs() {
-    return JOBS.filter((j) => {
-      if (state.savedOnly && !state.savedIds.has(j.id)) return false;
-      if (state.region !== "Tümü" && j.region !== state.region) return false;
-      if (state.query.trim()) {
-        const q = state.query.trim().toLowerCase();
-        const hay = (j.title + " " + j.cities + " " + j.agency + " " + j.langs.join(" ")).toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }
-
-  function currentJob(list) {
-    const found = list.find((j) => j.id === state.selectedJobId);
-    return found || list[0] || JOBS[0];
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.setAttribute("data-open", "true");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(() => t.removeAttribute("data-open"), 2600);
   }
 
   /* ========================================================================
-     SCREEN BUILDERS (Shared Authentic Data, Adaptive Desktop vs Mobile)
+     ARCHITECTURE 01: FIELD COCKPIT + CHAIN-TOUR + LIVE COUNTER-OFFER DESK
      ======================================================================== */
-  function renderDiscoverContent(isMobile) {
-    const jobs = filteredJobs();
-    const activeJob = currentJob(jobs);
-    const regions = ["Tümü", "Marmara", "Ege", "İç Anadolu", "Akdeniz"];
-    const eligibleCount = JOBS.filter((j) => j.calTone !== "neutral").length;
+  function buildArch1(isMobile) {
+    const list = state.chainOnly ? JOBS.filter((j) => Boolean(j.chainHint)) : JOBS;
+    const job = list.find((j) => j.id === state.selectedJobId) || list[0];
+    const proposedUnit = Math.max(job.floorUnit, job.offerUnit + state.counterDelta);
+    const grossTotal = proposedUnit * job.units;
+    const netTakeHome = state.taxMode === "smm" ? grossTotal * 0.80 : grossTotal * 0.92;
+    const diffPct = Math.round(((proposedUnit - job.floorUnit) / job.floorUnit) * 100);
 
-    const filterBarHtml = `
-      <div class="filter-row">
-        <input type="search" class="search-input" data-action="search" value="${escapeHtml(state.query)}" placeholder="İl, tur adı veya dil ara..." aria-label="İlanlarda ara" />
-        <button type="button" class="pill-filter" data-action="toggle-saved" aria-pressed="${state.savedOnly}">
-          Kayıtlılar (${state.savedIds.size})
+    const cockpitBanner = `
+      <div class="cockpit-bar">
+        <div>
+          <span class="tag tag-ok" style="margin-right:6px;">BUGÜN SAHADA AKTİF</span>
+          <strong>Boğaziçi &amp; Ayasofya Turu</strong> · Plaka: <span class="tnum">34 TUR 482</span> · Sözleşme <span class="tnum">#RA-2026-4812</span>
+        </div>
+        <button type="button" class="btn-mini" style="background:#FFF;color:#0F172A;border:0;font-weight:800;" data-act="toggle-cockpit">
+          ${state.cockpitOpen ? "▲ Saha Kokpitini Kapat" : "▼ 6326 QR Denetim & Manifesto Aç"}
         </button>
       </div>
-      <div class="filter-row" role="group" aria-label="Bölge filtresi" style="${isMobile ? 'flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;' : ''}">
-        ${regions.map((r) => `
-          <button type="button" class="pill-filter" style="white-space:nowrap;" data-region="${r}" aria-pressed="${state.region === r}">${r}</button>
+      ${state.cockpitOpen ? `
+        <div class="cockpit-drawer">
+          <svg width="74" height="74" viewBox="0 0 68 68" style="background:#FFF;padding:6px;border-radius:8px;border:1px solid #CBD5E1;">
+            <rect width="56" height="56" x="6" y="6" fill="none" stroke="#111" stroke-width="4"/>
+            <rect x="14" y="14" width="14" height="14" fill="#111"/><rect x="40" y="14" width="14" height="14" fill="#111"/>
+            <rect x="14" y="40" width="14" height="14" fill="#111"/><rect x="35" y="35" width="10" height="10" fill="#D4461B"/>
+          </svg>
+          <div>
+            <div style="font-weight:800;font-size:14px;">Bakanlık / TUREB Saha Denetim Modu Hazır</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">Profesyonel Turist Rehberi: Deniz Karahan (Ülkesel #0148xx) · Acente: Kıyı Ege (TÜRSAB A-2194)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <span class="tag tag-ok">✓ Çift İmza Onaylı</span>
+              <span class="tag tag-info">✓ 18 Konuk Manifesto Tam</span>
+              <span class="tag tag-neutral">Kaptan: 0532 410 xx 88</span>
+            </div>
+          </div>
+          <div style="background:var(--bg-subtle);padding:10px 12px;border-radius:var(--radius-md);font-size:12px;">
+            <div style="font-weight:700;margin-bottom:4px;">Hızlı Saha Kontrol Listesi</div>
+            <div>✓ Araç turizm paket belgesi görüldü</div>
+            <div>✓ Kulaklık (Whisper) teslim alındı</div>
+            <div>○ Tur sonu hakediş onayı (18:00)</div>
+          </div>
+        </div>
+      ` : ""}
+    `;
+
+    const feedHtml = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <div>
+          <strong style="font-size:15px;">Sana Uygun İş Akışı</strong>
+          <div style="font-size:11.5px;color:var(--ink-3);">Boş dönüşü önleyen zincir turlar önceliklendirilir</div>
+        </div>
+        <button type="button" class="btn-mini" data-act="toggle-chain" aria-pressed="${state.chainOnly}">
+          ⇄ Sadece Zincir Turlar (2)
+        </button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        ${list.map((j) => `
+          <div class="card-box" data-selected="${j.id === job.id}" style="cursor:pointer;" data-pick-job="${j.id}">
+            ${j.chainHint ? `<div class="tag tag-info" style="margin-bottom:6px;">⇄ Zincir Fırsatı: ${j.chainHint}</div>` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+              <span class="tnum" style="font-size:12px;font-weight:700;color:var(--accent);">${j.dates} · ${j.region}</span>
+              <span class="tnum" style="font-size:16px;font-weight:800;">${tl(j.offerUnit * j.units)}</span>
+            </div>
+            <div style="font-weight:700;font-size:14.5px;margin:3px 0;">${j.title}</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;">
+              ${j.city} · <span class="tnum">${j.units} ${j.unitName} × ${tl(j.offerUnit)}</span> · ${j.langs}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:7px;border-top:1px solid var(--line);">
+              <span class="tag tag-${j.calTone}">${j.cal}</span>
+              <span style="font-size:11.5px;color:var(--ink-3);font-weight:600;">${j.agency}</span>
+            </div>
+          </div>
         `).join("")}
       </div>
     `;
 
-    let listHtml = "";
-    if (jobs.length === 0) {
-      const hasSaved = state.savedOnly && state.savedIds.size > 0;
-      const noSavedAtAll = state.savedOnly && state.savedIds.size === 0;
-      listHtml = `
-        <div style="background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px 18px;text-align:center;">
-          <p style="margin:0 0 6px;font-weight:700;font-size:15px;color:var(--ink-1);">
-            ${noSavedAtAll ? "Henüz ilan kaydetmedin" : (hasSaved ? "Kayıtlı ilanlarında eşleşme yok" : "Aramana uygun açık ilan bulunamadı")}
-          </p>
-          <p style="margin:0 0 14px;font-size:13px;color:var(--ink-3);">
-            ${noSavedAtAll ? "İlgini çeken turları yer imine ekleyerek buradan takip edebilirsin." : "Bölge veya arama filtresini sıfırlayarak açık ilanları görebilirsin."}
-          </p>
-          <button type="button" class="btn-secondary" data-action="${noSavedAtAll ? "back-to-all" : "clear-filters"}">
-            ${noSavedAtAll ? "İlanlara dön" : "Filtreleri temizle"}
-          </button>
-        </div>
-      `;
-    } else {
-      listHtml = `<div class="item-stack">` + jobs.map((j) => {
-        const isSel = !isMobile && activeJob && activeJob.id === j.id;
-        const isSaved = state.savedIds.has(j.id);
-        const isApplied = state.appliedIds.has(j.id);
-        return `
-          <button type="button" class="job-row" data-select-job="${j.id}" data-selected="${isSel}">
-            <div class="job-top">
-              <span class="job-date-region tnum">${j.dates} · ${j.region}</span>
-              <span class="job-fee-total tnum">${formatTL(j.totalFee)}</span>
-            </div>
-            <h3 class="job-title">${j.title}</h3>
-            <div class="job-meta">
-              <span>${j.cities}</span>
-              <span>·</span>
-              <span class="tnum">${j.unitCount} ${j.unitLabel} × ${formatTL(j.unitFee)}</span>
-              <span>·</span>
-              <span>${j.langs.join(", ")}</span>
-            </div>
-            <div class="job-bottom">
-              <span class="status-tag status-${j.calTone}">${j.calStatus}</span>
-              <span style="color:var(--ink-3);font-weight:600;">
-                ${j.urgent ? '<span class="status-tag status-urgent" style="margin-right:6px;">Acil Çıkış</span>' : ""}
-                ${isApplied ? "Başvuruldu ✓" : (isSaved ? "Kayıtlı ★" : j.agency)}
-              </span>
-            </div>
-          </button>
-        `;
-      }).join("") + `</div>`;
-    }
-
-    const detailHtml = activeJob ? `
-      <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <span class="status-tag status-ok">${activeJob.tursab}</span>
-          <span class="tnum" style="font-size:12px;color:var(--ink-3);">İlan #${activeJob.id}</span>
-        </div>
-        <h2 style="margin:0 0 6px;font-family:var(--font-head);font-size:19px;line-height:1.25;letter-spacing:-0.02em;">${activeJob.title}</h2>
-        <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">${activeJob.agency} · ★ ${activeJob.rating}</p>
-
-        <div class="fee-breakdown-box">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
-            <span style="font-size:12px;font-weight:700;color:var(--ink-2);">TOPLAM HAKEDİŞ</span>
-            <span class="tnum" style="font-size:22px;font-weight:800;color:var(--ink-1);">${formatTL(activeJob.totalFee)}</span>
+    const calcDrawerHtml = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag tag-ok">${job.tursab}</span>
+            <span class="tnum" style="font-size:11.5px;color:var(--ink-3);">#${job.id}</span>
           </div>
-          <div class="tnum" style="font-size:12px;color:var(--ink-2);margin-top:3px;">
-            Hesap: ${activeJob.unitCount} ${activeJob.unitLabel} × ${formatTL(activeJob.unitFee)} · <strong style="color:var(--ok);">${activeJob.floorNote}</strong>
+          <h3 style="margin:6px 0 4px;font-size:17px;">${job.title}</h3>
+          <div style="font-size:12px;color:var(--ink-2);">Buluşma: <strong>${job.meeting}</strong></div>
+          <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">Dahil: ${job.perks}</div>
+        </div>
+
+        <!-- NEW FEATURE: Live Net Take-Home & TUREB Floor-Protected Counter-Offer Simulator -->
+        <div style="background:var(--bg-subtle);border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:12.5px;">Hakediş &amp; Karşı Teklif Masası</strong>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn-mini" data-tax="smm" aria-pressed="${state.taxMode === "smm"}">SMM (%20 Stopaj)</button>
+              <button type="button" class="btn-mini" data-tax="inv" aria-pressed="${state.taxMode === "inv"}">Şahıs Fatura</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div style="background:var(--bg-surface);padding:9px;border-radius:var(--radius-md);border:1px solid var(--line);">
+              <div style="font-size:11px;color:var(--ink-3);">BRÜT TOPLAM (${job.units} ${job.unitName})</div>
+              <div class="tnum" style="font-size:18px;font-weight:800;">${tl(grossTotal)}</div>
+              <div class="tnum" style="font-size:11px;color:var(--ok);font-weight:700;">TUREB taban +${diffPct}%</div>
+            </div>
+            <div style="background:var(--bg-surface);padding:9px;border-radius:var(--radius-md);border:1px solid var(--line);">
+              <div style="font-size:11px;color:var(--ink-3);">TAHMİNİ NET ELE GEÇEN</div>
+              <div class="tnum" style="font-size:18px;font-weight:800;color:var(--ok);">${tl(netTakeHome)}</div>
+              <div style="font-size:11px;color:var(--ink-3);">Konaklama acenteden</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span style="font-size:12px;font-weight:600;">Birim Teklif: <strong class="tnum">${tl(proposedUnit)}/${job.unitName}</strong></span>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn-mini" data-delta="-400">−400</button>
+              <button type="button" class="btn-mini" data-delta="0">İlan Ücreti</button>
+              <button type="button" class="btn-mini" data-delta="500">+500 TL</button>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-3);margin-top:5px;">
+            * Sistem TUREB 2026 yasal tabanının (<span class="tnum">${tl(job.floorUnit)}</span>) altına teklif girilmesini otomatik engeller.
           </div>
         </div>
 
-        <table class="spec-table" aria-label="Tur operasyon detayları">
-          <tr><td>Tarih &amp; Süre</td><td class="tnum">${activeJob.dates} (${activeJob.daysText})</td></tr>
-          <tr><td>Buluşma &amp; Saat</td><td>${activeJob.meeting}</td></tr>
-          <tr><td>Çalışma Dili</td><td>${activeJob.langs.join(" + ")}</td></tr>
-          <tr><td>Dahil Hizmetler</td><td>${activeJob.included}</td></tr>
-          <tr><td>Uygunluk &amp; Takvim</td><td><span class="status-tag status-${activeJob.calTone}">${activeJob.eligNote}</span></td></tr>
-        </table>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-main" style="flex:1;" data-apply="${job.id}">
+            ${state.appliedJobs.has(job.id)
+              ? "✓ Başvuru / Teklif İletildi"
+              : (state.counterDelta > 0 ? "Karşı Teklifle Başvur (" + tl(grossTotal) + ")" : "Tek Dokunuşla Başvur (" + tl(grossTotal) + ")")}
+          </button>
+        </div>
       </div>
-
-      <div style="display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
-        <button type="button" class="btn-secondary" data-save-job="${activeJob.id}" aria-label="İlanı kaydet">
-          ${state.savedIds.has(activeJob.id) ? "★ Kaydedildi" : "☆ Kaydet"}
-        </button>
-        <button type="button" class="btn-primary" style="flex:1;" data-apply-job="${activeJob.id}">
-          ${state.appliedIds.has(activeJob.id) ? "✓ Başvurun İletildi" : "İlana Başvur (" + formatTL(activeJob.totalFee) + ")"}
-        </button>
-      </div>
-    ` : "";
+    `;
 
     if (isMobile) {
-      if (state.mobileDetailOpen && activeJob) {
-        return `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-            <button type="button" class="pill-filter" data-action="mobile-back">← İlanlara Dön</button>
-            <span class="tnum" style="font-size:12px;color:var(--ink-3);">Detay Görünümü</span>
-          </div>
-          <div style="background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px;display:flex;flex-direction:column;gap:10px;">
-            ${detailHtml}
-          </div>
-        `;
-      }
-      return `
-        <div style="display:flex;align-items:baseline;justify-content:space-between;">
-          <div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:700;">Keşfet</div>
-            <div class="tnum" style="font-size:12px;color:var(--ink-3);">${eligibleCount} ilana başvurabilirsin · Tekliflere açık</div>
-          </div>
-          <span class="status-tag status-ok">Sicil Teyitli</span>
-        </div>
-        ${filterBarHtml}
-        ${listHtml}
-      `;
+      return cockpitBanner + `<div style="padding-top:4px;">${feedHtml}</div><div class="card-box">${calcDrawerHtml}</div>`;
     }
 
     return `
-      <div class="workspace-topbar">
-        <div>
-          <h2 class="workspace-title">Açık Tur İlanları</h2>
-          <p class="workspace-sub tnum">${eligibleCount} ilana başvurabilirsin · Tüm tutarlar TUREB 2026 taban ücret denetimlidir</p>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="status-tag status-ok">Doğrudan Tekliflere Açık</span>
-          <span class="status-tag status-neutral">Ülkesel Ruhsatname · EN / JA</span>
-        </div>
-      </div>
-      <div class="master-detail">
-        <div class="pane-list">
-          ${filterBarHtml}
-          ${listHtml}
-        </div>
-        <aside class="pane-detail" aria-label="Seçili ilan detayı">
-          ${detailHtml}
+      ${cockpitBanner}
+      <div class="arch1-grid">
+        <aside style="background:var(--bg-surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="font-weight:800;font-size:15px;padding:4px 8px 12px;border-bottom:1px solid var(--line);">RehberAğı</div>
+            <button type="button" class="btn-alt" style="justify-content:flex-start;border:0;background:var(--bg-active);color:var(--accent);">● İş &amp; Zincir Akışı</button>
+            <button type="button" class="btn-alt" style="justify-content:flex-start;border:0;" data-jump-arch="season">○ Ajanda &amp; Boşluklar</button>
+            <button type="button" class="btn-alt" style="justify-content:flex-start;border:0;" data-jump-arch="radar">○ Saha Radarı &amp; Harita</button>
+            <button type="button" class="btn-alt" style="justify-content:flex-start;border:0;" data-jump-arch="dealroom">○ Sözleşme Odası (2)</button>
+          </div>
+          <div style="font-size:11.5px;padding:10px 8px;border-top:1px solid var(--line);">
+            <strong>Deniz Karahan</strong>
+            <div style="color:var(--ink-3);">Profesyonel Turist Rehberi</div>
+          </div>
         </aside>
+        <div style="padding:16px;border-right:1px solid var(--line);">${feedHtml}</div>
+        <div style="padding:18px;background:var(--bg-surface);">${calcDrawerHtml}</div>
       </div>
     `;
   }
 
-  function renderCalendarAndContract(isMobile) {
-    const stateLabels = {
-      available: { txt: "Müsait", cls: "status-ok" },
-      hold: { txt: "Opsiyon", cls: "status-warn" },
-      busy: { txt: "Dolu", cls: "status-urgent" },
-      none: { txt: "Beyan Yok", cls: "status-neutral" }
-    };
-    const calHtml = `
-      <div style="background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-          <strong style="font-size:15px;">Aralık 2026 Takvim Beyanı</strong>
-          <span style="font-size:12px;color:var(--ink-3);">Hücreye dokunarak durumu değiştir</span>
+  /* ========================================================================
+     ARCHITECTURE 02: GEOGRAPHIC TURKEY MAP RADAR + LIVE FIELD INTELLIGENCE
+     ======================================================================== */
+  function buildArch2(isMobile) {
+    const reg = REGIONS_DATA.find((r) => r.key === state.activeRegion) || REGIONS_DATA[0];
+    const regJobs = JOBS.filter((j) => j.region === reg.key);
+    const allNotes = [...state.customNotes, ...FIELD_NOTES];
+
+    const mapSvg = `
+      <div class="card-box" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:14.5px;">Türkiye 7 Bölge Canlı Talep &amp; Saha Radarı</strong>
+            <div style="font-size:11.5px;color:var(--ink-3);">Bölgeye dokunarak açık turları, ortalama yevmiyeyi ve müze/yol uyarılarını gör</div>
+          </div>
+          <span class="tag tag-info">${reg.key} Seçili</span>
         </div>
-        <p style="margin:0 0 10px;font-size:12px;color:var(--ink-2);">
-          Beyan edilmeyen günler acenteye kesin müsaitlik olarak gösterilmez; kısmi eşleşmelerde <em>“teyit gerekli”</em> uyarısı üretilir.
-        </p>
-        <div class="cal-grid">
-          ${state.calDays.map((c, idx) => `
-            <button type="button" class="cal-cell tnum" data-cal-idx="${idx}" data-state="${c.st}">
-              <span style="font-size:12px;font-weight:700;">${c.label}</span>
-              <span style="font-size:11px;font-weight:700;">${stateLabels[c.st].txt}</span>
+
+        <svg viewBox="0 0 580 265" style="width:100%;height:auto;background:var(--bg-subtle);border-radius:var(--radius-md);border:1px solid var(--line);" role="img" aria-label="Türkiye Bölgeler Haritası">
+          ${REGIONS_DATA.map((r) => {
+            const active = r.key === state.activeRegion;
+            const fill = active ? "var(--accent)" : "var(--bg-surface)";
+            const txt = active ? "#FFFFFF" : "var(--ink-1)";
+            const sub = active ? "#FFE8E0" : "var(--ink-3)";
+            return `
+              <g class="region-tile" data-map-region="${r.key}">
+                <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="${fill}" stroke="var(--line-strong)" stroke-width="${active ? 2.5 : 1.2}"/>
+                <text x="${r.x + 12}" y="${r.y + 24}" fill="${txt}" font-size="13" font-weight="800">${r.key}</text>
+                <text x="${r.x + 12}" y="${r.y + 42}" fill="${sub}" font-size="11.5" font-weight="700">${r.jobs} açık tur · ${r.avg}</text>
+              </g>
+            `;
+          }).join("")}
+        </svg>
+
+        <div style="margin-top:10px;padding:10px 12px;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-md);font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+          <span>⚡ Canlı Bölge Notu (${reg.key}): ${reg.alert}</span>
+        </div>
+      </div>
+    `;
+
+    const fieldIntelHtml = `
+      <div class="card-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;">Rehberden Rehbere Saha İstihbaratı &amp; Mola Ağı</strong>
+          <button type="button" class="btn-mini" data-act="add-field-note">+ Anlık Saha Notu Bırak</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${allNotes.map((n) => {
+            const voted = state.upvotedNotes.has(n.id);
+            return `
+              <div style="padding:10px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg-app);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <span class="tag tag-neutral">${n.region} · ${n.cat}</span>
+                  <span style="font-size:11px;color:var(--ink-3);">${n.mins}</span>
+                </div>
+                <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;">${n.text}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-3);">
+                  <span>${n.author}</span>
+                  <button type="button" class="btn-mini" data-vote-note="${n.id}" aria-pressed="${voted}">
+                    ▲ Doğruladım (${n.votes + (voted ? 1 : 0)})
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+
+    const regionalJobsHtml = `
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:14.5px;">${reg.key} Bölgesi Açık İlanlar (${regJobs.length || 1})</strong>
+          <span class="tnum" style="font-size:12px;color:var(--ok);font-weight:700;">Ort. ${reg.avg}</span>
+        </div>
+        ${(regJobs.length ? regJobs : [JOBS[0]]).map((j) => `
+          <div class="card-box">
+            <div style="display:flex;justify-content:space-between;">
+              <span class="tag tag-ok">${j.dates} · ${j.city}</span>
+              <strong class="tnum" style="font-size:16px;">${tl(j.offerUnit * j.units)}</strong>
+            </div>
+            <div style="font-weight:700;margin:5px 0;">${j.title}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span class="tag tag-${j.calTone}">${j.cal}</span>
+              <button type="button" class="btn-main" style="min-height:34px;padding:0 12px;" data-apply="${j.id}">
+                ${state.appliedJobs.has(j.id) ? "✓ Başvuruldu" : "Hızlı Başvur"}
+              </button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    if (isMobile) {
+      return `
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-mini" style="flex:1;" data-mob-map="map" aria-pressed="${state.mobileMapView === "map"}">Harita &amp; Bölge İlanları</button>
+          <button type="button" class="btn-mini" style="flex:1;" data-mob-map="intel" aria-pressed="${state.mobileMapView === "intel"}">Canlı Saha &amp; Mola Notları</button>
+        </div>
+        ${state.mobileMapView === "map" ? (mapSvg + regionalJobsHtml) : fieldIntelHtml}
+      `;
+    }
+
+    return `
+      <div class="arch2-top">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <strong style="font-size:16px;">RehberAğı Coğrafi Keşif</strong>
+          <span class="tag tag-ok">52 Açık Tur · 6 Aktif Bölge</span>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);">Sol menü yerine tam genişlik harita + saha istihbaratı yerleşimi</div>
+      </div>
+      <div class="arch2-split">
+        <div style="padding:16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;">
+          ${mapSvg}
+          ${regionalJobsHtml}
+        </div>
+        <div style="padding:16px;background:var(--bg-surface);">
+          ${fieldIntelHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     ARCHITECTURE 03: AGENCY KANBAN + 06:00 EMERGENCY POOL + GUIDE COMPARE
+     ======================================================================== */
+  function buildArch3(isMobile) {
+    const cols = [
+      { key: "open", label: "1. Açık & Aday Seçimi" },
+      { key: "negotiate", label: "2. Teklif / Pazarlık" },
+      { key: "contract", label: "3. Sözleşme & Plaka" },
+      { key: "live", label: "4. Sahada Aktif Tur" }
+    ];
+    const order = ["open", "negotiate", "contract", "live"];
+
+    const emergencyBar = `
+      <div style="background:var(--danger-bg);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <span class="tag tag-danger" style="margin-right:6px;">ACİL YEDEK HAVUZU</span>
+          <strong style="font-size:13px;">Sabah Son Dakika / Hastalık İptali Modu:</strong>
+          <span style="font-size:12px;color:var(--ink-2);"> Bulunduğu ilde 2 saat içinde tura çıkabileceğini beyan eden sicil teyitli rehberler (7 aktif)</span>
+        </div>
+        <button type="button" class="btn-mini" data-act="toggle-emergency" aria-pressed="${state.emergencyOnly}">
+          ${state.emergencyOnly ? "✓ Acil Çıkışa Hazır Rehberler Açık" : "⚡ 2 Saatte Çıkışa Hazır Rehberleri Süz"}
+        </button>
+      </div>
+    `;
+
+    const kanbanHtml = `
+      <div class="kanban-grid">
+        ${cols.map((c) => {
+          const cards = Object.entries(state.kanbanStages).filter(([, v]) => v.col === c.key);
+          return `
+            <div class="kanban-col">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;padding:2px 4px;">
+                <span>${c.label}</span>
+                <span class="tag tag-neutral tnum">${cards.length}</span>
+              </div>
+              ${cards.map(([id, card]) => {
+                const nextIdx = (order.indexOf(card.col) + 1) % order.length;
+                return `
+                  <div class="card-box" style="padding:11px;">
+                    <div style="font-weight:700;font-size:13px;margin-bottom:3px;">${card.title}</div>
+                    <div style="font-size:11.5px;color:var(--ink-2);margin-bottom:8px;">${card.sub}</div>
+                    <button type="button" class="btn-mini" style="width:100%;" data-advance-kanban="${id}">
+                      Sonraki Aşamaya Taşı → (${cols[nextIdx].label.split(".")[1].trim()})
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    const compareHtml = `
+      <div style="padding:0 16px 16px;">
+        <div class="card-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <strong style="font-size:14.5px;">Yan Yana Profesyonel Turist Rehberi Kıyaslama Masası</strong>
+              <div style="font-size:11.5px;color:var(--ink-3);">Bekleyen adaylar (Selin Ö.) belge onayı bitmeden doğrulanmış listeye dahil edilmez</div>
+            </div>
+            <span class="tag tag-ok">TÜRSAB A-4819 Yetkili Acente Görünümü</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Kriter</th>
+                  <th>Deniz Karahan (Ülkesel)</th>
+                  <th>Mertcan Aydın (Ege Bölgesel)</th>
+                  ${state.emergencyOnly ? "" : "<th>Selin Özdemir (Yeni Kayıt)</th>"}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Resmi Belge Durumu</strong></td>
+                  <td><span class="tag tag-ok">✓ TUREB Sicil Teyitli</span></td>
+                  <td><span class="tag tag-ok">✓ TUREB Sicil Teyitli</span></td>
+                  ${state.emergencyOnly ? "" : '<td><span class="tag tag-warn">İncelemede (Doğrulanmadı)</span></td>'}
+                </tr>
+                <tr>
+                  <td><strong>Diller &amp; Tamamlanan</strong></td>
+                  <td class="tnum">İngilizce, Japonca · ★ 4,9 (52 tur)</td>
+                  <td class="tnum">İngilizce, Almanca · ★ 4,8 (31 tur)</td>
+                  ${state.emergencyOnly ? "" : "<td>İngilizce, Fransızca · Yeni</td>"}
+                </tr>
+                <tr>
+                  <td><strong>24–26 Ara Takvim &amp; Acil Durum</strong></td>
+                  <td><span class="tag tag-ok">3/3 Gün Müsait · ⚡ Acil Çıkışa Hazır</span></td>
+                  <td><span class="tag tag-warn">2/3 Gün · 26 Ara Opsiyon</span></td>
+                  ${state.emergencyOnly ? "" : '<td><span class="tag tag-neutral">Takvim beyanı yok</span></td>'}
+                </tr>
+                <tr>
+                  <td><strong>Aksiyon</strong></td>
+                  <td><button type="button" class="btn-main" style="min-height:34px;padding:0 12px;" data-act="offer-deniz">Doğrudan Teklif Gönder</button></td>
+                  <td><button type="button" class="btn-alt" style="min-height:34px;padding:0 12px;" data-act="offer-mert">Yedek Teklif Gönder</button></td>
+                  ${state.emergencyOnly ? "" : '<td style="color:var(--ink-3);font-size:11.5px;">Belge onayı bekleniyor</td>'}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (isMobile) {
+      return emergencyBar + kanbanHtml + compareHtml;
+    }
+    return emergencyBar + kanbanHtml + compareHtml;
+  }
+
+  /* ========================================================================
+     ARCHITECTURE 04: UNIFIED DEAL ROOM (Chat + Counter-Offer + Plate + Sign)
+     ======================================================================== */
+  function buildArch4(isMobile) {
+    const threadList = `
+      <div style="border-right:1px solid var(--line);background:var(--bg-surface);padding:14px;display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:14.5px;">Birleşik İş Odaları (3)</strong>
+        <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px;">Mesaj, teklif ve sözleşme ayrı sekmelerde kaybolmaz</div>
+        <div class="card-box" data-selected="true" style="padding:11px;">
+          <div style="display:flex;justify-content:space-between;"><strong style="font-size:13px;">Anadolu Miras Turizm</strong><span class="tag tag-ok">Sözleşme Hazır</span></div>
+          <div style="font-size:12px;color:var(--ink-2);margin-top:3px;">Kapadokya 3 Gün · 22.800 TL</div>
+        </div>
+        <div class="card-box" style="padding:11px;">
+          <div style="display:flex;justify-content:space-between;"><strong style="font-size:13px;">Kıyı Ege Seyahat</strong><span class="tag tag-warn">Karşı Teklif</span></div>
+          <div style="font-size:12px;color:var(--ink-2);margin-top:3px;">Efes Kruvaziyer · 7.200 TL beklentisi</div>
+        </div>
+      </div>
+    `;
+
+    const centerStream = `
+      <div style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);">
+            <div>
+              <strong style="font-size:15px;">Kapadokya Kültür &amp; Vadi (24–26 Ara)</strong>
+              <div style="font-size:12px;color:var(--ink-3);">Anadolu Miras Turizm (TÜRSAB A-4819) ↔ Deniz Karahan (Profesyonel Turist Rehberi)</div>
+            </div>
+            <span class="tag ${state.contractSignedByMe ? "tag-ok" : "tag-warn"}">
+              ${state.contractSignedByMe ? "✓ Çift Taraflı İmzalandı" : "İmzanız Bekleniyor"}
+            </span>
+          </div>
+
+          <div class="msg-bubble">
+            <strong>Anadolu Miras Operasyon:</strong> Merhaba Deniz Bey, Japonca+İngilizce grubumuz için 3 günlük toplam 22.800 TL hakediş ve Kayseri 08:30 karşılama şartlarıyla teklifimizi ilettik.
+          </div>
+
+          <!-- Structured In-Chat Action Card 1: Vehicle & Captain Manifest -->
+          <div class="msg-action-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:12.5px;">🚌 Yapılandırılmış Operasyon Kartı: Araç &amp; Kaptan</strong>
+              <span class="tag tag-info">Sözleşmeye İşlendi</span>
+            </div>
+            <div class="tnum" style="font-size:12.5px;">${state.plateShared}</div>
+          </div>
+
+          <!-- Structured In-Chat Action Card 2: 6326 Dual Digital Contract -->
+          <div class="msg-action-card" style="border-color:var(--accent);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13px;">📜 6326 Dijital Hizmet Sözleşmesi (#RA-2026-5104)</strong>
+              <span class="tnum" style="font-weight:800;">22.800 TL</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-2);margin-bottom:10px;">
+              ✓ Acente Onayı: 23.12.2026 09:12 · ${state.contractSignedByMe ? "✓ Rehber Onayı: Şimdi tamamlandı (QR Denetim Aktif)" : "○ Rehber Onayı: Bekleniyor"}
+            </div>
+            <button type="button" class="btn-main" style="width:100%;" data-act="sign-contract">
+              ${state.contractSignedByMe ? "✓ Dijital Sözleşme İmzalandı & QR Üretildi" : "Sözleşmeyi Onayla ve İletişim Kilidini Aç"}
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--line);">
+          <input class="card-box" style="flex:1;padding:9px 12px;" placeholder="Operasyon notu yaz veya saat değişikliği kartı gönder..." aria-label="Mesaj yaz" />
+          <button type="button" class="btn-alt" data-act="send-quick-note">Gönder</button>
+        </div>
+      </div>
+    `;
+
+    const privacyAndPaymentPane = `
+      <aside style="border-left:1px solid var(--line);background:var(--bg-surface);padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div class="card-box" style="background:var(--bg-app);">
+          <strong style="font-size:13px;">KVKK Kademeli İletişim Kilidi</strong>
+          <div style="font-size:12px;color:var(--ink-2);margin-top:6px;">
+            ${state.contractSignedByMe
+              ? `<div class="tag tag-ok" style="margin-bottom:6px;">🔓 Eşleşme Kesinleşti — Açık</div>
+                 <div class="tnum"><strong>Operasyon Tel:</strong> 0212 249 88 10</div>
+                 <div class="tnum"><strong>Acil Cep:</strong> 0533 610 44 21</div>`
+              : `<div class="tag tag-warn" style="margin-bottom:6px;">🔒 Sözleşme Onayına Kadar Maskeli</div>
+                 <div class="tnum">Tel: 0212 *** ** 10</div>
+                 <div style="font-size:11px;color:var(--ink-3);margin-top:4px;">Yalnızca çift taraflı sözleşme onaylandığında açılır.</div>`
+            }
+          </div>
+        </div>
+
+        <div class="card-box" style="background:var(--bg-app);">
+          <strong style="font-size:13px;">Hakediş &amp; Tahsilat Planı</strong>
+          <div class="tnum" style="font-size:12px;margin-top:6px;display:flex;flex-direction:column;gap:4px;">
+            <div>1. Avans / Masraf: <strong>4.000 TL</strong> (Tur başı)</div>
+            <div>2. Bakiye Hakediş: <strong>18.800 TL</strong> (26 Ara tur bitişi)</div>
+          </div>
+        </div>
+      </aside>
+    `;
+
+    if (isMobile) {
+      return centerStream + privacyAndPaymentPane;
+    }
+    return `<div class="arch4-grid">${threadList}${centerStream}${privacyAndPaymentPane}</div>`;
+  }
+
+  /* ========================================================================
+     ARCHITECTURE 05: "FILL MY EMPTY DAYS" CALENDAR HUB + SEASON FINANCE
+     ======================================================================== */
+  function buildArch5(isMobile) {
+    const days = [
+      { label: "22 Sal", status: "Dolu (İstanbul)", gap: false, key: "none" },
+      { label: "23 Çar", status: "Dolu (Kayseri)", gap: false, key: "none" },
+      { label: "24 Per", status: "BOŞ · 2 Tur Uygun", gap: true, key: "24-26" },
+      { label: "25 Cum", status: "BOŞ · Doldur", gap: true, key: "24-26" },
+      { label: "26 Cmt", status: "BOŞ · Doldur", gap: true, key: "24-26" },
+      { label: "28 Pzt", status: "BOŞ · 1 Kruvaziyer", gap: true, key: "28" },
+      { label: "29–30", status: "BOŞ · 1 Akdeniz", gap: true, key: "29-30" }
+    ];
+    const matching = JOBS.filter((j) => j.gapKey === state.selectedGap);
+
+    const topStats = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+        <div class="card-box">
+          <div style="font-size:11px;color:var(--ink-3);font-weight:700;">ARALIK KESİNLEŞEN HAKEDİŞ</div>
+          <div class="tnum" style="font-size:21px;font-weight:800;margin-top:2px;">148.400 TL</div>
+          <div style="font-size:11.5px;color:var(--ok);font-weight:700;">112.000 TL tahsil edildi · 36.400 TL vadesinde</div>
+        </div>
+        <div class="card-box">
+          <div style="font-size:11px;color:var(--ink-3);font-weight:700;">TAKVİM DOLULUK &amp; BOŞLUK</div>
+          <div class="tnum" style="font-size:21px;font-weight:800;margin-top:2px;">19 / 31 Gün Dolu</div>
+          <div style="font-size:11.5px;color:var(--accent);font-weight:700;">Boş 6 gününe tam oturan 4 açık tur var</div>
+        </div>
+        <div class="card-box">
+          <div style="font-size:11px;color:var(--ink-3);font-weight:700;">HIZLI TUREB TABAN HESAPLAYICI</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:5px;">
+            <button type="button" class="btn-mini" data-calc-day="-1">−</button>
+            <strong class="tnum">${state.calcDays} gün</strong>
+            <button type="button" class="btn-mini" data-calc-day="1">+</button>
+            <span class="tnum" style="margin-left:auto;font-weight:800;font-size:15px;color:var(--ok);">${tl(state.calcDays * state.calcRate)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const stripHtml = `
+      <div class="card-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14.5px;">Boş Günlerimi Doldur — Akıllı Sezon Şeridi</strong>
+          <span style="font-size:12px;color:var(--ink-3);">Kesikli turuncu boş günlere dokun → O aralığa sıfır çakışmayla oturan ilanlar gelsin</span>
+        </div>
+        <div class="day-strip">
+          ${days.map((d) => `
+            <button type="button" class="day-pill tnum" data-gap="${d.gap}" data-selected="${d.key === state.selectedGap && d.gap}" ${d.gap ? `data-pick-gap="${d.key}"` : "disabled"}>
+              <div style="font-weight:800;font-size:12.5px;">${d.label}</div>
+              <div style="font-size:11px;margin-top:4px;color:${d.gap ? "var(--accent)" : "var(--ink-3)"};font-weight:700;">${d.status}</div>
             </button>
           `).join("")}
         </div>
       </div>
     `;
 
-    const contractHtml = `
-      <div style="background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <span class="status-tag status-ok">Çift Taraflı Onaylı Sözleşme</span>
-          <span class="tnum" style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;">RA-2026-4812</span>
-        </div>
-        <h3 style="margin:0 0 6px;font-family:var(--font-head);font-size:16px;">Efes &amp; Şirince Kruvaziyer Özel Turu · Dijital Görev Belgesi</h3>
-        <p style="margin:0 0 12px;font-size:12px;color:var(--ink-2);">
-          6326 sayılı Meslek Kanunu saha denetiminde QR doğrulama kodu resmi eşleşme ve taban ücret uyumunu kanıtlar.
-        </p>
-        <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg-subtle);border-radius:var(--radius-md);border:1px solid var(--line);">
-          <svg width="68" height="68" viewBox="0 0 68 68" aria-label="QR Saha Denetim Kodu" style="background:#FFF;padding:6px;border-radius:6px;flex-shrink:0;">
-            <rect width="56" height="56" x="6" y="6" fill="none" stroke="#111" stroke-width="4"/>
-            <rect x="14" y="14" width="14" height="14" fill="#111"/>
-            <rect x="40" y="14" width="14" height="14" fill="#111"/>
-            <rect x="14" y="40" width="14" height="14" fill="#111"/>
-            <rect x="34" y="34" width="8" height="8" fill="#111"/>
-            <rect x="46" y="44" width="8" height="8" fill="#D6471C"/>
-          </svg>
-          <div style="font-size:12px;">
-            <div style="font-weight:700;color:var(--ink-1);">Profesyonel Turist Rehberi: Deniz Karahan</div>
-            <div style="color:var(--ink-2);">Acente: Kıyı Ege Seyahat (TÜRSAB A-2194)</div>
-            <div class="tnum" style="color:var(--ok);font-weight:700;margin-top:3px;">Hakediş: 6.800 TL · rehberagi.com/denetim/RA-2026-4812</div>
-          </div>
+    const gapJobsHtml = `
+      <div class="card-box">
+        <strong style="font-size:14px;">Seçili Boşluğuna (${state.selectedGap} Ara) Sıfır Çakışmayla Oturan Turlar (${matching.length})</strong>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          ${matching.map((j) => `
+            <div style="padding:12px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg-app);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <div style="font-weight:700;font-size:14px;">${j.title}</div>
+                <div style="font-size:12px;color:var(--ink-2);">${j.dates} · ${j.city} · ${j.agency} (${j.tursab})</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <strong class="tnum" style="font-size:16px;">${tl(j.offerUnit * j.units)}</strong>
+                <button type="button" class="btn-main" style="min-height:36px;" data-apply="${j.id}">
+                  ${state.appliedJobs.has(j.id) ? "✓ Başvuruldu" : "Boşluğu Doldur (Başvur)"}
+                </button>
+              </div>
+            </div>
+          `).join("")}
         </div>
       </div>
     `;
 
     if (isMobile) {
-      return calHtml + contractHtml;
+      return topStats + stripHtml + gapJobsHtml;
     }
-    return `
-      <div class="workspace-topbar">
-        <div>
-          <h2 class="workspace-title">Takvim Beyanı &amp; QR Saha Sözleşmesi</h2>
-          <p class="workspace-sub">Dürüst takvim durumları ve sahada çevrimdışı doğrulanabilir dijital görev belgesi</p>
-        </div>
-      </div>
-      <div class="master-detail">
-        <div class="pane-list">${calHtml}</div>
-        <aside class="pane-detail">${contractHtml}</aside>
-      </div>
-    `;
+    return `<div style="padding:18px;display:flex;flex-direction:column;gap:14px;">${topStats}${stripHtml}${gapJobsHtml}</div>`;
   }
 
-  function renderAgencyOps(isMobile) {
-    const stages = [
-      { k: "all", label: "Açık İlanlar", n: 6 },
-      { k: "pending", label: "Başvurulu", n: 4 },
-      { k: "matched", label: "Eşleşen", n: 9 },
-      { k: "contract", label: "Sözleşme Onaylı", n: 8 }
-    ];
-    const langs = ["Tümü", "İngilizce", "Japonca", "Almanca"];
-    const guides = GUIDES.filter((g) => state.guideLang === "Tümü" || g.langs.includes(state.guideLang));
-
-    const funnelHtml = `
-      <div class="funnel-strip" role="group" aria-label="Operasyon hunisi">
-        ${stages.map((s) => `
-          <button type="button" class="funnel-step" data-funnel="${s.k}" aria-pressed="${state.funnel === s.k}">
-            <div class="tnum" style="font-size:18px;font-weight:800;">${s.n}</div>
-            <div style="font-size:11px;color:var(--ink-3);font-weight:600;">${s.label}</div>
-          </button>
-        `).join("")}
-      </div>
-    `;
-
-    const langFilterHtml = `
-      <div class="filter-row">
-        ${langs.map((l) => `
-          <button type="button" class="pill-filter" data-guide-lang="${l}" aria-pressed="${state.guideLang === l}">${l}</button>
-        `).join("")}
-      </div>
-    `;
-
-    const guidesHtml = `<div class="item-stack">` + guides.map((g) => {
-      const offered = state.offeredGuideIds.has(g.id);
-      return `
-        <div class="job-row" style="cursor:default;">
-          <div class="job-top">
-            <span style="font-weight:700;font-size:15px;">${g.name}</span>
-            <span class="status-tag ${g.verified ? "status-ok" : "status-warn"}">
-              ${g.verified ? "✓ Belge Doğrulandı" : "İncelemede (Doğrulanmadı)"}
-            </span>
-          </div>
-          <div class="job-meta">
-            <span>${g.role}</span> · <span>${g.langs.join(", ")}</span> · <span>★ ${g.score}</span>
-          </div>
-          <div class="job-bottom">
-            <span class="status-tag status-${g.calTone}">${g.cal}</span>
-            ${g.verified
-              ? `<button type="button" class="btn-primary" style="min-height:36px;padding:0 12px;font-size:12px;" data-offer-guide="${g.id}">
-                   ${offered ? "✓ Teklif Gönderildi" : "Doğrudan Teklif Gönder"}
-                 </button>`
-              : `<span style="font-size:11px;color:var(--ink-3);">Belge onayı sonrası teklife açılır</span>`
-            }
-          </div>
-        </div>
-      `;
-    }).join("") + `</div>`;
-
-    if (isMobile) {
-      return `
-        <div style="font-family:var(--font-head);font-size:16px;font-weight:700;">Acente Operasyon Masası</div>
-        ${funnelHtml}
-        ${langFilterHtml}
-        ${guidesHtml}
-      `;
-    }
-
-    return `
-      <div class="workspace-topbar">
-        <div>
-          <h2 class="workspace-title">Acente Operasyon Masası &amp; Profesyonel Turist Rehberi Arama</h2>
-          <p class="workspace-sub">Anadolu Miras Turizm (TÜRSAB A-4819) · Bekleyen kayıtlar doğrulanmış sayılmaz, iletişim yalnızca eşleşmede açılır</p>
-        </div>
-        <button type="button" class="btn-primary" data-action="new-listing">+ Yeni Tur İlanı Aç</button>
-      </div>
-      <div style="padding:16px 20px;display:flex;flex-direction:column;gap:14px;">
-        ${funnelHtml}
-        ${langFilterHtml}
-        ${guidesHtml}
-      </div>
-    `;
-  }
-
-  function renderAuthScreen() {
-    const isLogin = state.authMode === "login";
-    return `
-      <div style="max-width:430px;margin:22px auto;background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-          <span style="font-weight:800;font-size:14px;">RehberAğı</span>
-          <span class="status-tag status-neutral">${isLogin ? "Mevcut Hesap" : "Yeni Üyelik"}</span>
-        </div>
-        <h2 style="margin:0 0 6px;font-family:var(--font-head);font-size:20px;">
-          ${isLogin ? "Hesabınıza giriş yapın" : "Yeni hesap oluşturun"}
-        </h2>
-        <p style="margin:0 0 16px;font-size:13px;color:var(--ink-2);">
-          ${isLogin
-            ? "Parola gerekmez; kayıtlı e-postanıza 6 haneli kod gönderilir veya Google / Apple ile tek dokunuşla girersiniz."
-            : "Profesyonel turist rehberi veya seyahat acentesi olarak kaydolun; belge doğrulaması sonraki adımda tamamlanır."}
-        </p>
-
-        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
-          <button type="button" class="oauth-btn" data-action="oauth-google">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.8 9.1-9.2 0-.6-.1-1.1-.2-1.6H12z"/></svg>
-            Google ile Devam Et
-          </button>
-          <button type="button" class="oauth-btn" data-action="oauth-apple">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.6.8-3.3.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7s1.8.7 3 .7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.6-1-2.6-3.3zM14.5 6.2c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.6-1.3z"/></svg>
-            Apple ile Devam Et
-          </button>
-        </div>
-
-        <div style="text-align:center;font-size:11px;color:var(--ink-3);margin:12px 0;">veya 6 haneli e-posta doğrulama kodu</div>
-
-        ${state.otpSent ? `
-          <div class="otp-boxes" aria-label="6 haneli doğrulama kodu">
-            <input class="otp-digit tnum" value="4" readonly aria-label="Hane 1" />
-            <input class="otp-digit tnum" value="8" readonly aria-label="Hane 2" />
-            <input class="otp-digit tnum" value="1" readonly aria-label="Hane 3" />
-            <input class="otp-digit tnum" value="9" readonly aria-label="Hane 4" />
-            <input class="otp-digit tnum" value="0" readonly aria-label="Hane 5" />
-            <input class="otp-digit tnum" value="6" readonly aria-label="Hane 6" />
-          </div>
-          <button type="button" class="btn-primary" style="width:100%;" data-action="otp-verify">Kodu Doğrula ve Oturum Aç</button>
-        ` : `
-          <input type="email" class="search-input" style="width:100%;height:44px;margin-bottom:10px;" value="suleyman@rehberagi.com" aria-label="E-posta adresi" />
-          <button type="button" class="btn-primary" style="width:100%;" data-action="otp-send">
-            ${isLogin ? "6 Haneli Giriş Kodu Gönder" : "Doğrulama Kodu Gönder"}
-          </button>
-        `}
-
-        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:13px;">
-          <button type="button" class="chip-btn" style="color:var(--brand);background:transparent;padding:4px 8px;" data-action="toggle-auth-mode">
-            ${isLogin ? "Hesabınız yok mu? Yeni hesap oluşturun →" : "Zaten hesabınız var mı? Giriş yapın →"}
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderDesktopShell() {
-    let bodyContent = "";
-    if (state.screen === "discover") bodyContent = renderDiscoverContent(false);
-    else if (state.screen === "calendar") bodyContent = renderCalendarAndContract(false);
-    else if (state.screen === "agency") bodyContent = renderAgencyOps(false);
-    else bodyContent = renderAuthScreen();
-
-    const isAgency = state.screen === "agency";
-    return `
-      <div class="desktop-frame">
-        <div class="browser-bar">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">https://rehberagi.com/uygulama/${state.screen === "auth" ? "sign-in?mode=" + state.authMode : state.screen}</div>
-          <div style="font-weight:600;">${DESIGN_SPECS[state.design].name}</div>
-        </div>
-        <div class="app-shell">
-          <nav class="app-rail" aria-label="Uygulama sol menüsü">
-            <div>
-              <div class="rail-logo">
-                <span class="rail-logo-title">RehberAğı</span>
-                <span class="rail-role-tag">${isAgency ? "Acente" : "Rehber"}</span>
-              </div>
-              <div class="rail-section-label">Rehber Çalışma Alanı</div>
-              <div class="rail-nav">
-                <button type="button" class="rail-item" data-nav="discover" aria-current="${state.screen === "discover" ? "page" : "false"}">
-                  <span>Keşfet &amp; İlanlar</span><span class="rail-count tnum">${JOBS.length}</span>
-                </button>
-                <button type="button" class="rail-item" data-nav="calendar" aria-current="${state.screen === "calendar" ? "page" : "false"}">
-                  <span>Takvim &amp; QR Sözleşme</span><span class="rail-count">Aktif</span>
-                </button>
-              </div>
-              <div class="rail-section-label" style="margin-top:12px;">Acente &amp; Oturum</div>
-              <div class="rail-nav">
-                <button type="button" class="rail-item" data-nav="agency" aria-current="${state.screen === "agency" ? "page" : "false"}">
-                  <span>Acente Operasyon</span><span class="rail-count tnum">6</span>
-                </button>
-                <button type="button" class="rail-item" data-nav="auth" aria-current="${state.screen === "auth" ? "page" : "false"}">
-                  <span>Giriş / OAuth / OTP</span>
-                </button>
-              </div>
-            </div>
-            <div class="rail-user-box">
-              <div class="rail-user-name">Deniz Karahan</div>
-              <div class="rail-user-sub">Profesyonel Turist Rehberi · Sicil Teyitli</div>
-            </div>
-          </nav>
-          <div class="app-workspace">
-            ${bodyContent}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderMobileShell() {
-    let bodyContent = "";
-    if (state.screen === "discover") bodyContent = renderDiscoverContent(true);
-    else if (state.screen === "calendar") bodyContent = renderCalendarAndContract(true);
-    else if (state.screen === "agency") bodyContent = renderAgencyOps(true);
-    else bodyContent = renderAuthScreen();
-
-    return `
-      <div class="phone-shell">
-        <div class="phone-statusbar">
-          <span class="tnum">09:41</span>
-          <span>rehberagi.com/uygulama</span>
-          <span class="tnum">5G · 98%</span>
-        </div>
-        <div class="phone-header">
-          <strong style="font-family:var(--font-head);font-size:15px;">RehberAğı</strong>
-          <span style="font-size:11px;color:var(--ink-3);font-weight:600;">390 × 844 Mobil Web</span>
-        </div>
-        <div class="phone-body">
-          ${bodyContent}
-        </div>
-        <nav class="phone-tabbar" aria-label="Mobil alt sekmeler">
-          <button type="button" class="phone-tab" data-nav="discover" aria-selected="${state.screen === "discover"}">
-            <span>Keşfet</span>
-          </button>
-          <button type="button" class="phone-tab" data-nav="calendar" aria-selected="${state.screen === "calendar"}">
-            <span>Takvim/QR</span>
-          </button>
-          <button type="button" class="phone-tab" data-nav="agency" aria-selected="${state.screen === "agency"}">
-            <span>Acente</span>
-          </button>
-          <button type="button" class="phone-tab" data-nav="auth" aria-selected="${state.screen === "auth"}">
-            <span>Oturum</span>
-          </button>
-        </nav>
-      </div>
-    `;
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
+  /* ========================================================================
+     MOUNT DESKTOP & MOBILE SIMULTANEOUSLY
+     ======================================================================== */
+  function renderArch(isMobile) {
+    if (state.arch === "cockpit") return buildArch1(isMobile);
+    if (state.arch === "radar") return buildArch2(isMobile);
+    if (state.arch === "kanban") return buildArch3(isMobile);
+    if (state.arch === "dealroom") return buildArch4(isMobile);
+    return buildArch5(isMobile);
   }
 
   function renderAll() {
-    document.body.setAttribute("data-design", state.design);
-    const grid = document.getElementById("stageGrid");
-    grid.setAttribute("data-viewport", state.viewport);
+    document.body.setAttribute("data-mode", state.mode);
+    document.getElementById("stageGrid").setAttribute("data-view", state.view);
 
-    document.querySelectorAll("[data-set-design]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-design") === state.design));
+    document.querySelectorAll("[data-arch]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-arch") === state.arch));
     });
-    document.querySelectorAll("[data-set-screen]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-screen") === state.screen));
+    document.querySelectorAll("[data-view]").forEach((b) => {
+      if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
     });
-    document.querySelectorAll("[data-set-viewport]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-viewport") === state.viewport));
+    document.querySelectorAll("[data-mode-btn]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-mode-btn") === state.mode));
     });
 
-    const spec = DESIGN_SPECS[state.design];
-    document.getElementById("designSpecText").innerHTML = `<strong>${spec.name}:</strong> ${spec.desc}`;
+    const meta = ARCH_META[state.arch];
+    document.getElementById("archExplain").innerHTML = `
+      <div><span class="new-pill">YENİ YERLEŞİM &amp; İŞLEV</span><strong>${meta.title}:</strong> ${meta.diff}</div>
+    `;
 
-    const dMount = document.getElementById("desktopMount");
-    const mMount = document.getElementById("mobileMount");
+    const webEl = document.getElementById("webMount");
+    const phoneEl = document.getElementById("phoneMount");
+    webEl.style.display = state.view === "mobile" ? "none" : "block";
+    phoneEl.style.display = state.view === "desktop" ? "none" : "block";
 
-    dMount.style.display = state.viewport === "mobile" ? "none" : "block";
-    mMount.style.display = state.viewport === "desktop" ? "none" : "block";
+    if (state.view !== "mobile") {
+      webEl.innerHTML = `
+        <div class="web-window">
+          <div class="web-chrome">
+            <div class="chrome-dots"><i></i><i></i><i></i></div>
+            <div class="chrome-url">https://rehberagi.com/uygulama · ${meta.title.split("·")[0].trim()}</div>
+            <div>Masaüstü Web (1440px Çok Bölmeli Çalışma Alanı)</div>
+          </div>
+          ${renderArch(false)}
+        </div>
+      `;
+    }
 
-    if (state.viewport !== "mobile") dMount.innerHTML = renderDesktopShell();
-    if (state.viewport !== "desktop") mMount.innerHTML = renderMobileShell();
+    if (state.view !== "desktop") {
+      phoneEl.innerHTML = `
+        <div class="phone-frame">
+          <div class="phone-status">
+            <span class="tnum">09:41</span>
+            <span>rehberagi.com/uygulama</span>
+            <span class="tnum">5G · 98%</span>
+          </div>
+          <div class="phone-scroll">
+            ${renderArch(true)}
+          </div>
+          <nav class="phone-bottom-nav" aria-label="Mobil Başparmak Barı">
+            <button type="button" class="p-nav-btn" data-arch="cockpit" data-active="${state.arch === "cockpit"}">Keşfet</button>
+            <button type="button" class="p-nav-btn" data-arch="season" data-active="${state.arch === "season"}">Ajanda</button>
+            <button type="button" class="p-nav-btn p-nav-qr" data-act="mobile-qr-shortcut">QR Saha</button>
+            <button type="button" class="p-nav-btn" data-arch="dealroom" data-active="${state.arch === "dealroom"}">İş Odası</button>
+            <button type="button" class="p-nav-btn" data-arch="radar" data-active="${state.arch === "radar"}">Harita</button>
+          </nav>
+        </div>
+      `;
+    }
   }
 
-  /* Event Delegation */
+  function renderModules() {
+    const box = document.getElementById("moduleChecks");
+    box.innerHTML = MODULES.map((m) => `
+      <label class="mod-label">
+        <input type="checkbox" data-mod-id="${m.id}" ${m.checked ? "checked" : ""} />
+        <span>${m.label}</span>
+      </label>
+    `).join("");
+  }
+
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
+    const mapGroup = e.target.closest("[data-map-region]");
+    const jobCard = e.target.closest("[data-pick-job]");
+
+    if (mapGroup) {
+      state.activeRegion = mapGroup.getAttribute("data-map-region");
+      toast(state.activeRegion + " bölgesi saha radarı seçildi");
+      renderAll();
+      return;
+    }
+    if (jobCard && (!btn || !btn.hasAttribute("data-apply"))) {
+      state.selectedJobId = jobCard.getAttribute("data-pick-job");
+      state.counterDelta = 0;
+      renderAll();
+      return;
+    }
     if (!btn) return;
 
-    if (btn.hasAttribute("data-set-design")) {
-      state.design = btn.getAttribute("data-set-design");
+    if (btn.hasAttribute("data-arch")) {
+      state.arch = btn.getAttribute("data-arch");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-set-screen")) {
-      state.screen = btn.getAttribute("data-set-screen");
-      state.mobileDetailOpen = false;
+    if (btn.hasAttribute("data-jump-arch")) {
+      state.arch = btn.getAttribute("data-jump-arch");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-set-viewport")) {
-      state.viewport = btn.getAttribute("data-set-viewport");
+    if (btn.hasAttribute("data-view")) {
+      state.view = btn.getAttribute("data-view");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-nav")) {
-      state.screen = btn.getAttribute("data-nav");
-      state.mobileDetailOpen = false;
+    if (btn.hasAttribute("data-mode-btn")) {
+      state.mode = btn.getAttribute("data-mode-btn");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-region")) {
-      state.region = btn.getAttribute("data-region");
+    if (btn.hasAttribute("data-tax")) {
+      state.taxMode = btn.getAttribute("data-tax");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-select-job")) {
-      state.selectedJobId = btn.getAttribute("data-select-job");
-      if (btn.closest("#mobileMount")) state.mobileDetailOpen = true;
+    if (btn.hasAttribute("data-delta")) {
+      const d = Number(btn.getAttribute("data-delta"));
+      state.counterDelta = d === 0 ? 0 : state.counterDelta + d;
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-save-job")) {
-      const id = btn.getAttribute("data-save-job");
-      if (state.savedIds.has(id)) {
-        state.savedIds.delete(id);
-        showToast("İlan kayıtlılardan çıkarıldı (" + id + ")");
-      } else {
-        state.savedIds.add(id);
-        showToast("İlan kaydedildi (" + id + ")");
-      }
+    if (btn.hasAttribute("data-apply")) {
+      const id = btn.getAttribute("data-apply");
+      state.appliedJobs.add(id);
+      toast("Başvuru / teklif acenteye tek kayıt olarak iletildi (#" + id + ")");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-apply-job")) {
-      const id = btn.getAttribute("data-apply-job");
-      state.appliedIds.add(id);
-      showToast("Başvurun tek kayıt olarak acenteye iletildi (#" + id + ")");
+    if (btn.hasAttribute("data-vote-note")) {
+      const nid = btn.getAttribute("data-vote-note");
+      state.upvotedNotes.has(nid) ? state.upvotedNotes.delete(nid) : state.upvotedNotes.add(nid);
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-cal-idx")) {
-      const idx = Number(btn.getAttribute("data-cal-idx"));
-      const order = ["available", "hold", "busy", "none"];
-      const cur = state.calDays[idx].st;
-      state.calDays[idx].st = order[(order.indexOf(cur) + 1) % order.length];
-      showToast(state.calDays[idx].label + " takvim beyanı güncellendi");
+    if (btn.hasAttribute("data-mob-map")) {
+      state.mobileMapView = btn.getAttribute("data-mob-map");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-funnel")) {
-      state.funnel = btn.getAttribute("data-funnel");
+    if (btn.hasAttribute("data-advance-kanban")) {
+      const kid = btn.getAttribute("data-advance-kanban");
+      const order = ["open", "negotiate", "contract", "live"];
+      const cur = state.kanbanStages[kid].col;
+      state.kanbanStages[kid].col = order[(order.indexOf(cur) + 1) % order.length];
+      toast(state.kanbanStages[kid].title + " sonraki aşamaya taşındı");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-guide-lang")) {
-      state.guideLang = btn.getAttribute("data-guide-lang");
+    if (btn.hasAttribute("data-pick-gap")) {
+      state.selectedGap = btn.getAttribute("data-pick-gap");
       renderAll();
       return;
     }
-    if (btn.hasAttribute("data-offer-guide")) {
-      const gid = btn.getAttribute("data-offer-guide");
-      state.offeredGuideIds.add(gid);
-      showToast("Doğrudan tur teklifi rehbere iletildi");
+    if (btn.hasAttribute("data-calc-day")) {
+      state.calcDays = Math.max(1, state.calcDays + Number(btn.getAttribute("data-calc-day")));
       renderAll();
       return;
     }
 
-    const act = btn.getAttribute("data-action");
-    if (act === "mobile-back") {
-      state.mobileDetailOpen = false;
+    const act = btn.getAttribute("data-act");
+    if (act === "toggle-cockpit") {
+      state.cockpitOpen = !state.cockpitOpen;
       renderAll();
-    } else if (act === "toggle-saved") {
-      state.savedOnly = !state.savedOnly;
+    } else if (act === "mobile-qr-shortcut") {
+      state.arch = "cockpit";
+      state.cockpitOpen = true;
+      toast("6326 QR Saha Denetim Modu açıldı");
       renderAll();
-    } else if (act === "clear-filters") {
-      state.region = "Tümü";
-      state.query = "";
+    } else if (act === "toggle-chain") {
+      state.chainOnly = !state.chainOnly;
       renderAll();
-    } else if (act === "back-to-all") {
-      state.savedOnly = false;
-      state.region = "Tümü";
-      state.query = "";
-      renderAll();
-    } else if (act === "toggle-auth-mode") {
-      state.authMode = state.authMode === "login" ? "signup" : "login";
-      state.otpSent = false;
-      renderAll();
-    } else if (act === "otp-send") {
-      state.otpSent = true;
-      showToast("6 haneli doğrulama kodu e-posta adresinize gönderildi");
-      renderAll();
-    } else if (act === "otp-verify" || act === "oauth-google" || act === "oauth-apple") {
-      state.screen = "discover";
-      state.otpSent = false;
-      showToast("Oturum açıldı — Keşfet ekranına yönlendirildiniz");
-      renderAll();
-    } else if (act === "new-listing") {
-      showToast("Yeni ilan sihirbazı: TUREB 2026 taban ücret koruması aktif");
-    }
-  });
-
-  document.addEventListener("input", (e) => {
-    if (e.target.matches('[data-action="search"]')) {
-      const val = e.target.value;
-      const pos = e.target.selectionStart;
-      state.query = val;
-      renderAll();
-      const inputs = document.querySelectorAll('[data-action="search"]');
-      inputs.forEach((inp) => {
-        if (inp.offsetParent !== null) {
-          inp.focus();
-          try { inp.setSelectionRange(pos, pos); } catch (_) {}
-        }
+    } else if (act === "add-field-note") {
+      state.customNotes.unshift({
+        id: "FN-NEW-" + Date.now(),
+        region: state.activeRegion,
+        cat: "Anlık Saha Notu",
+        text: state.activeRegion + " güzergâhında grup girişleri akıcı, otopark müsait.",
+        author: "Deniz K. (Profesyonel Turist Rehberi)",
+        mins: "Şimdi",
+        votes: 1
       });
+      toast("Saha notun bölgedeki rehberlerle paylaşıldı");
+      renderAll();
+    } else if (act === "toggle-emergency") {
+      state.emergencyOnly = !state.emergencyOnly;
+      renderAll();
+    } else if (act === "offer-deniz" || act === "offer-mert") {
+      toast("Doğrudan tur teklifi seçili rehbere gönderildi");
+    } else if (act === "sign-contract") {
+      state.contractSignedByMe = true;
+      toast("6326 Dijital Hizmet Sözleşmesi imzalandı ve iletişim bilgileri açıldı!");
+      renderAll();
+    } else if (act === "send-quick-note") {
+      toast("Operasyon mesajı iş odasına eklendi");
+    }
+
+    if (btn.id === "copyPlanBtn") {
+      const chosen = Array.from(document.querySelectorAll("[data-mod-id]:checked")).map((el) => {
+        const m = MODULES.find((x) => x.id === el.getAttribute("data-mod-id"));
+        return m ? m.label.split("(")[0].trim() : "";
+      });
+      const summary = "Ana Yerleşim: " + ARCH_META[state.arch].title.split("·")[1].trim() + " | Seçilen Yeni İşlevler (" + chosen.length + "): " + chosen.join(" + ");
+      document.getElementById("planOutput").textContent = "✓ Hazır Paket: " + summary;
+      toast("Mimari paket özeti aşağıda oluşturuldu!");
     }
   });
 
-  /* Keyboard Shortcuts (1-5 Design, J/K Navigate, S Save, B Apply) */
-  document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-    const designs = ["pusula", "defter", "bogazici", "kapadokya", "komuta"];
-    if (e.key >= "1" && e.key <= "5") {
-      state.design = designs[Number(e.key) - 1];
-      renderAll();
-    } else if (e.key.toLowerCase() === "j" || e.key.toLowerCase() === "k") {
-      const jobs = filteredJobs();
-      if (!jobs.length) return;
-      const idx = Math.max(0, jobs.findIndex((j) => j.id === state.selectedJobId));
-      const next = e.key.toLowerCase() === "j" ? (idx + 1) % jobs.length : (idx - 1 + jobs.length) % jobs.length;
-      state.selectedJobId = jobs[next].id;
-      renderAll();
-    } else if (e.key.toLowerCase() === "s" && state.screen === "discover") {
-      const job = currentJob(filteredJobs());
-      if (!job) return;
-      state.savedIds.has(job.id) ? state.savedIds.delete(job.id) : state.savedIds.add(job.id);
-      showToast("Kayıt durumu güncellendi (#" + job.id + ")");
-      renderAll();
-    } else if (e.key.toLowerCase() === "b" && state.screen === "discover") {
-      const job = currentJob(filteredJobs());
-      if (!job) return;
-      state.appliedIds.add(job.id);
-      showToast("Başvurun iletildi (#" + job.id + ")");
-      renderAll();
-    }
-  });
-
+  renderModules();
   renderAll();
 })();
 </script>
